@@ -569,9 +569,9 @@
       </div>
       <div class="slide-counter"><b id="curNum">01</b> / 12</div>
       <div class="curr-switch" role="group" aria-label="Валюта">
-        <button class="curr-btn active" data-curr="USD">USD $</button>
+        <button class="curr-btn active" data-curr="RUB">RUB ₽</button>
         <button class="curr-btn" data-curr="BYN">BYN</button>
-        <button class="curr-btn" data-curr="RUB">RUB ₽</button>
+        <button class="curr-btn" data-curr="USD">USD $</button>
       </div>
     </header>
 
@@ -596,7 +596,7 @@
             <div class="hero-kpis">
               <div class="hk gold"><b>$120–150k+</b><span>стоимость создания продукта с нуля — уже готово</span></div>
               <div class="hk"><b>269 компаний</b><span>и 49 мотошкол Беларуси уже в базе</span></div>
-              <div class="hk"><b data-money="25000">$25 000</b><span>вход 3 траншами · возврат 100% по 70/30</span></div>
+              <div class="hk"><b data-rub="3000000">3 000 000 ₽</b><span>вход 3 траншами по 1 млн · возврат 100% по 70/30</span></div>
             </div>
           </div>
         </div>
@@ -868,16 +868,16 @@
                 <button class="sc-btn" data-sc="optimistic">Оптимист.</button>
               </div>
               <div class="ctrl">
-                <div class="ctrl-top"><span>Инвестиции (Год 1)</span><strong id="lblInvest">$25 000</strong></div>
-                <input id="slInvest" type="range" min="15000" max="40000" step="1000" value="25000" />
+                <div class="ctrl-top"><span>Инвестиции (Год 1 · 3 транша)</span><strong id="lblInvest">3 000 000 ₽</strong></div>
+                <input id="slInvest" type="range" min="2000000" max="4500000" step="100000" value="3000000" />
               </div>
               <div class="ctrl">
                 <div class="ctrl-top"><span>B2B Мотобаза (Год 2)</span><strong id="lblB2B">25% (75 комп.)</strong></div>
-                <input id="slB2B" type="range" min="15" max="40" step="1" value="25" />
+                <input id="slB2B" type="range" min="15" max="45" step="1" value="25" />
               </div>
               <div class="ctrl">
-                <div class="ctrl-top"><span>B2C Премиум (Год 2)</span><strong id="lblB2C">4.5% (550 чел.)</strong></div>
-                <input id="slB2C" type="range" min="2" max="10" step="0.5" value="4.5" />
+                <div class="ctrl-top"><span>B2C Премиум (Год 2)</span><strong id="lblB2C">6.0% (1 200 чел.)</strong></div>
+                <input id="slB2C" type="range" min="2" max="12" step="0.5" value="6" />
               </div>
               <div class="ctrl">
                 <div class="ctrl-top"><span>Доля инвестора после возврата тела</span><strong id="lblShare">30%</strong></div>
@@ -904,21 +904,21 @@
 
               <div class="chart-box">
                 <div class="y-row">
-                  <div class="y-head"><span>Год 1 (Мес. 7–12 касса · УСН 6%)</span><span id="y1Rev">$16 500</span></div>
+                  <div class="y-head"><span>Год 1 (Мес. 7–12 касса · УСН 6% + экв. 2%)</span><span id="y1Rev">1 530 000 ₽</span></div>
                   <div class="bar-bg"><div class="bar-rev" id="b1Rev" style="width:15%"></div></div>
-                  <div class="y-meta"><span id="y1Opex">Расходы: $28 620</span><span id="y1Net">Покрыто раундом</span></div>
+                  <div class="y-meta"><span id="y1Opex">Расходы + налоги: 4 021 400 ₽</span><span id="y1Net">Покрыто раундом</span></div>
                 </div>
                 <div class="y-row">
-                  <div class="y-head"><span>Год 2 (Возврат тела 70/30 · УСН 6%)</span><span id="y2Rev">$68 400</span></div>
-                  <div class="bar-bg"><div class="bar-rev" id="b2Rev" style="width:62%"></div></div>
-                  <div class="bar-bg" style="height:7px;"><div class="bar-prof" id="b2Prof" style="width:22%"></div></div>
-                  <div class="y-meta"><span id="y2Opex">Расходы: $43 870</span><span id="y2Net" style="color:var(--green);font-weight:700;">+$24 530</span></div>
+                  <div class="y-head"><span>Год 2 (Возврат тела 70/30 · ПВТ 1% + экв. 2%)</span><span id="y2Rev">7 100 000 ₽</span></div>
+                  <div class="bar-bg"><div class="bar-rev" id="b2Rev" style="width:68%"></div></div>
+                  <div class="bar-bg" style="height:7px;"><div class="bar-prof" id="b2Prof" style="width:20%"></div></div>
+                  <div class="y-meta"><span id="y2Opex">Расходы + ПВТ 1%: 5 030 000 ₽</span><span id="y2Net" style="color:var(--green);font-weight:700;">+2 070 000 ₽</span></div>
                 </div>
                 <div class="y-row">
-                  <div class="y-head"><span>Год 3 (Зеркало 30/70 · ПВТ 1%)</span><span id="y3Rev">$111 100</span></div>
+                  <div class="y-head"><span>Год 3 (Зеркало 30/70 · ПВТ 1% + экв. 2%)</span><span id="y3Rev">10 500 000 ₽</span></div>
                   <div class="bar-bg"><div class="bar-rev" id="b3Rev" style="width:100%"></div></div>
-                  <div class="bar-bg" style="height:7px;"><div class="bar-prof" id="b3Prof" style="width:54%"></div></div>
-                  <div class="y-meta"><span id="y3Opex">Расходы + ПВТ 1%: $51 330</span><span id="y3Net" style="color:var(--green);font-weight:700;">+$59 770</span></div>
+                  <div class="bar-bg" style="height:7px;"><div class="bar-prof" id="b3Prof" style="width:48%"></div></div>
+                  <div class="y-meta"><span id="y3Opex">Расходы + ПВТ 1%: 5 515 000 ₽</span><span id="y3Net" style="color:var(--green);font-weight:700;">+4 985 000 ₽</span></div>
                 </div>
               </div>
             </div>
@@ -972,18 +972,19 @@
         <div class="slide-inner">
           <div>
             <span class="eyebrow">Слайд 09 · Куда идут деньги · Этап 1 из 3</span>
-            <h2 class="h2">Транш 1 (<span data-money="8000">$8 000</span>) — запуск и первые 3 месяца</h2>
-            <p class="lead">Мы не просим всю сумму в первый день. Первый транш закрывает старт и проверку спроса за 3 месяца — дальше переходим к Траншу 2 только по факту результата.</p>
+            <h2 class="h2">Транш 1 (<span data-rub="1000000">1 000 000 ₽</span>) — запуск и первые 3 месяца</h2>
+            <p class="lead">Мы не просим всю сумму в первый день. Первый транш закрывает юридический старт, запуск и проверку спроса за 3 месяца — дальше переходим к Траншу 2 только по факту результата.</p>
           </div>
           <div class="split">
             <div class="tile gold">
               <h3>Куда идёт каждый рубль (Месяцы 1–3)</h3>
               <ul class="budget-list">
-                <li><span>Регистрация ООО (~50к ₽), юрадрес (год), ЭЦП, БелГИЭ, D-U-N-S и сторы</span><strong data-money="1420">~$1 420</strong></li>
-                <li><span>Хостинг РБ (Указ № 60) + API нейросетей ($200/мес × 3)</span><strong data-money="1050">~$1 050</strong></li>
-                <li><span>Бухгалтерия «нулёвка» + банк + директор ООО (3 мес.)</span><strong data-money="1250">~$1 250</strong></li>
-                <li><span>Операционист на аутсорсе (наполнение, SEO, обзвон, 3 мес.)</span><strong data-money="1980">~$1 980</strong></li>
-                <li><span>Стартовый маркетинг: Telegram, SEO-ссылки, наклейки, MotoFlowX BY</span><strong data-money="2300">~$2 300</strong></li>
+                <li><span>Старт: ООО, юрадрес (год), ЭЦП, БелГИЭ, юрист, сторы (D-U-N-S), SMS (+375), поездка</span><strong data-rub="285000">~285 000 ₽</strong></li>
+                <li><span>Техника (3 мес.): хостинг РБ (Указ № 60), ИИ + API, SMS, S3, IP-телефония, SaaS</span><strong data-rub="167000">~167 000 ₽</strong></li>
+                <li><span>Бухгалтерия «нулёвка» + банк + директор ООО (30к/мес до выручки) + резерв</span><strong data-rub="138000">~138 000 ₽</strong></li>
+                <li><span>Операционист на аутсорсе (с февраля: наполнение, обзвон 269 компаний)</span><strong data-rub="115000">~115 000 ₽</strong></li>
+                <li><span>Старт маркетинга: SEO (ссылки + ПФ), Telegram, наклейки + QR, мерч, дизайн</span><strong data-rub="168000">~168 000 ₽</strong></li>
+                <li><span>Подушка на счёте ООО к концу 3-го месяца (без кассовых разрывов)</span><strong data-rub="127000">~127 000 ₽</strong></li>
               </ul>
               <p style="font-size:12px; color:var(--muted); margin-top:6px;">* Смета ориентировочная — на старте могут выявиться дополнительные неучтённые расходы; итоговый бюджет уточняем и согласуем вместе.</p>
             </div>
@@ -1019,32 +1020,32 @@
         <div class="slide-inner">
           <div>
             <span class="eyebrow">Слайд 10 · Куда идут деньги · Этапы 2 и 3</span>
-            <h2 class="h2">Транш 2 (<span data-money="9000">$9 000</span>) и Транш 3 (<span data-money="8000">$8 000</span>)</h2>
-            <p class="lead">Ориентировочно за год — около <span data-money="25000">$25 000</span> (100% на счёт ООО). Бюджет предварительный и может корректироваться вверх по мере запуска, если появятся неучтённые статьи — все изменения согласуются совместно.</p>
+            <h2 class="h2">Транш 2 (<span data-rub="1000000">1 000 000 ₽</span>) и Транш 3 (<span data-rub="1000000">1 000 000 ₽</span>)</h2>
+            <p class="lead">Итого за год — ориентировочно <span data-rub="3000000">3 000 000 ₽</span> (3 ровных транша по <span data-rub="1000000">1 000 000 ₽</span>, 100% на счёт ООО). Бюджет предварительный — все отклонения и доп. статьи согласуются совместно.</p>
           </div>
           <div class="grid-2">
             <div class="tile gold">
               <span class="eyebrow">Транш 2 · Месяцы 4–6 (Пик сезона)</span>
-              <div class="big accent" data-money="9000">$9 000</div>
+              <div class="big accent" data-rub="1000000">1 000 000 ₽</div>
               <ul class="budget-list">
-                <li><span>Активный маркетинг: мотоблогеры РБ, TG-посевы, Открытие сезона</span><strong data-money="4200">~$4 200</strong></li>
-                <li><span>Операционист (подключение до 100+ компаний и мотошкол, 3 мес.)</span><strong data-money="2100">~$2 100</strong></li>
-                <li><span>Хостинг РБ, API нейросетей, ООО, директор и бухг. (3 мес.)</span><strong data-money="2200">~$2 200</strong></li>
-                <li><span>Офлайн: наклейки motobt.by, QR-стойки для СТО и школ</span><strong data-money="500">~$500</strong></li>
+                <li><span>Маркетинг сезона: SEO, Telegram, таргет IG/TikTok, блогеры, призы, SMM, Открытие</span><strong data-rub="430000">~430 000 ₽</strong></li>
+                <li><span>Операционист (подключение до 100+ компаний и мотошкол, 3 мес.)</span><strong data-rub="190000">~190 000 ₽</strong></li>
+                <li><span>Хостинг РБ + Яндекс.Карты, ИИ + API, SMS (+375), S3, телефония, SaaS</span><strong data-rub="264000">~264 000 ₽</strong></li>
+                <li><span>Директор ООО (30к/мес), бухгалтерия, юрист по мелочи и резерв</span><strong data-rub="130000">~130 000 ₽</strong></li>
               </ul>
-              <p style="margin-top:6px;"><strong>Итог к 6-му месяцу:</strong> 100+ компаний в Мотобазе, 4 000–6 000+ райдеров, готовая база для запуска оплат.</p>
+              <p style="margin-top:6px;"><strong>Итог к 6-му месяцу:</strong> 100+ компаний в Мотобазе, 4 000–6 000+ райдеров, остаток <span data-rub="113000">~113 000 ₽</span> на счёте.</p>
             </div>
 
             <div class="tile green">
-              <span class="eyebrow" style="color:var(--green);">Транш 3 · Месяцы 7–12 (Монетизация и выход в ноль)</span>
-              <div class="big green" data-money="8000">$8 000</div>
+              <span class="eyebrow" style="color:var(--green);">Транш 3 · Месяцы 7–12 (Монетизация и выход в ПВТ)</span>
+              <div class="big green" data-rub="1000000">1 000 000 ₽</div>
               <ul class="budget-list">
-                <li><span>Подключение bePaid / ЕРИП + полноценная бухгалтерия (6 мес.)</span><strong data-money="1200">~$1 200</strong></li>
-                <li><span>Команда продаж / операционка (перевод компаний на платный тариф)</span><strong data-money="3000">~$3 000</strong></li>
-                <li><span>Поддержание серверов, API, ООО и маркетинга (покрытие разрыва)</span><strong data-money="2800">~$2 800</strong></li>
-                <li><span>Докрутка функций по отзывам первых тысяч райдеров</span><strong data-money="1000">~$1 000</strong></li>
+                <li><span>bePaid / ЕРИП + бухгалтерия УСН + налоги с продаж (8% от 1,53 млн)</span><strong data-rub="242400">~242 400 ₽</strong></li>
+                <li><span>Операционист (продажи B2B) + директор ООО (60к/мес после старта выручки)</span><strong data-rub="750000">~750 000 ₽</strong></li>
+                <li><span>Серверы, Яндекс.Карты, ИИ, маркетинг и удержание (покрываются выручкой 1,53 млн)</span><strong data-rub="1142000">~1 142 000 ₽</strong></li>
+                <li><span>Подушка на счёте к декабрю (вход в Год 2 в ПВТ 1% БЕЗ новых траншей!)</span><strong data-rub="508600">~508 600 ₽</strong></li>
               </ul>
-              <p style="margin-top:6px;"><strong>Итог к 12-му месяцу:</strong> 50–70+ платящих компаний, до 10 000 райдеров, <strong>выход на самоокупаемость</strong>.</p>
+              <p style="margin-top:6px;"><strong>Итог Года 1:</strong> до 10 000 райдеров, старт продаж (~1,53 млн ₽), переход в <strong>ПВТ (1%)</strong> со 2-го года.</p>
             </div>
           </div>
         </div>
@@ -1212,31 +1213,31 @@
         });
       });
 
-      // Calculator & Currency
-      const RATES = { USD: 1, BYN: 3.3, RUB: 95 };
-      const SYMS = { USD: '$', BYN: ' BYN', RUB: ' ₽' };
-      let currentCurr = 'USD';
+      // Calculator & Currency (Base values in RUB ₽ — synced 1:1 with Google Sheet)
+      const DIVISORS = { RUB: 1, BYN: 28.8, USD: 95 };
+      const SYMS = { RUB: ' ₽', BYN: ' BYN', USD: '$' };
+      let currentCurr = 'RUB';
       let currentShare = 30;
       const PRESETS = {
-        pessimistic: { invest: 25000, b2b: 15, b2c: 2.0, mult: 0.62, opex: [22000, 29000, 35000] },
-        base:        { invest: 25000, b2b: 25, b2c: 4.5, mult: 1.00, opex: [27300, 38400, 48000] },
-        optimistic:  { invest: 25000, b2b: 35, b2c: 9.0, mult: 1.48, opex: [29500, 46000, 62000] }
+        pessimistic: { invest: 3000000, b2b: 18, b2c: 3.5, mult: 0.72, opex: [3700000, 4200000, 4600000] },
+        base:        { invest: 3000000, b2b: 25, b2c: 6.0, mult: 1.00, opex: [3899000, 4817000, 5200000] },
+        optimistic:  { invest: 3000000, b2b: 38, b2c: 9.0, mult: 1.38, opex: [4100000, 5400000, 6200000] }
       };
       let activePreset = 'base';
       const slInvest = document.getElementById('slInvest');
       const slB2B = document.getElementById('slB2B');
       const slB2C = document.getElementById('slB2C');
 
-      function fmt(usdVal) {
-        const v = Math.round(usdVal * RATES[currentCurr]);
+      function fmt(rubVal) {
+        const v = Math.round(rubVal / DIVISORS[currentCurr]);
         const s = v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
         return currentCurr === 'USD' ? '$' + s : s + SYMS[currentCurr];
       }
 
       function updateMoney() {
-        document.querySelectorAll('[data-money]').forEach(el => {
+        document.querySelectorAll('[data-rub]').forEach(el => {
           const prefix = el.textContent.trim().startsWith('~') ? '~' : '';
-          el.textContent = prefix + fmt(Number(el.getAttribute('data-money')));
+          el.textContent = prefix + fmt(Number(el.getAttribute('data-rub')));
         });
       }
 
@@ -1247,19 +1248,21 @@
         const p = PRESETS[activePreset];
 
         const y2Comp = Math.round(300 * (b2bPct / 100));
-        const y2RidersPaid = Math.round(12200 * (b2cPct / 100));
+        const y2RidersPaid = Math.round(20000 * (b2cPct / 100));
 
         document.getElementById('lblInvest').textContent = fmt(invest);
         document.getElementById('lblB2B').textContent = `${b2bPct}% (${y2Comp} комп.)`;
-        document.getElementById('lblB2C').textContent = `${b2cPct}% (${y2RidersPaid} чел.)`;
+        document.getElementById('lblB2C').textContent = `${b2cPct}% (${y2RidersPaid.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} чел.)`;
         document.getElementById('lblShare').textContent = `${currentShare}%`;
 
-        const rev2 = Math.round(y2Comp * 540 + y2RidersPaid * 18 + 18000 * p.mult);
-        const rev1 = Math.round(rev2 * 0.24);
-        const rev3 = Math.round(rev2 * 1.62);
+        // Synced so Base (25% = 75 comp, 6% = 1200 riders, mult 1.0) => Y1 1.53M, Y2 7.10M, Y3 10.50M RUB
+        const rev2 = Math.round(y2Comp * 47333 + y2RidersPaid * 1000 + 2350000 * p.mult);
+        const rev1 = Math.round(rev2 * 0.2155);
+        const rev3 = Math.round(rev2 * 1.4789);
 
         const op1 = p.opex[0], op2 = p.opex[1], op3 = p.opex[2];
-        const tax1 = Math.round(rev1 * 0.08), tax2 = Math.round(rev2 * 0.08), tax3 = Math.round(rev3 * 0.03);
+        // Year 1: USN 6% + acq 2% = 8%; Year 2 & 3: PVT 1% + acq 2% = 3%
+        const tax1 = Math.round(rev1 * 0.08), tax2 = Math.round(rev2 * 0.03), tax3 = Math.round(rev3 * 0.03);
         const net1 = rev1 - tax1 - op1, net2 = rev2 - tax2 - op2, net3 = rev3 - tax3 - op3;
 
         let paybackText = '> 48 мес.';
@@ -1278,12 +1281,12 @@
 
         const maxRev = Math.max(rev3, 1);
         document.getElementById('y1Rev').textContent = fmt(rev1);
-        document.getElementById('y1Opex').textContent = `Расходы: ${fmt(op1 + tax1)}`;
+        document.getElementById('y1Opex').textContent = `Расходы + налоги: ${fmt(op1 + tax1)}`;
         document.getElementById('y1Net').textContent = `${net1 >= 0 ? '+' : '−'}${fmt(Math.abs(net1))} (раунд)`;
         document.getElementById('b1Rev').style.width = `${Math.max(6, Math.round((rev1 / maxRev) * 100))}%`;
 
         document.getElementById('y2Rev').textContent = fmt(rev2);
-        document.getElementById('y2Opex').textContent = `Расходы: ${fmt(op2 + tax2)}`;
+        document.getElementById('y2Opex').textContent = `Расходы + ПВТ 1%: ${fmt(op2 + tax2)}`;
         document.getElementById('y2Net').textContent = `${net2 >= 0 ? '+' : '−'}${fmt(Math.abs(net2))}`;
         document.getElementById('b2Rev').style.width = `${Math.max(10, Math.round((rev2 / maxRev) * 100))}%`;
         document.getElementById('b2Prof').style.width = `${Math.max(0, Math.round((Math.max(0, net2) / maxRev) * 100))}%`;
