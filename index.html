@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MotoBT Беларусь — Загляни внутрь до нашей встречи</title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #141518;
+      --surface-2: #1c1e24;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(242, 174, 6, 0.4);
+      --text: #f5f6f8;
+      --muted: rgba(245, 246, 248, 0.72);
+      --accent: #f2ae06;
+      --accent-hover: #ffc83d;
+      --green: #3ddc97;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(80% 50% at 50% 0%, rgba(242, 174, 6, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+      display: grid;
+      gap: 24px;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0b0c0e;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      background: rgba(61, 220, 151, 0.12);
+      border: 1px solid rgba(61, 220, 151, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 32px 26px;
+      display: grid;
+      gap: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: 0.18s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0c0e;
+      box-shadow: 0 12px 30px rgba(242, 174, 6, 0.3);
+      flex: 1 1 260px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      flex: 1 1 180px;
+    }
+    .btn-outline:hover { border-color: rgba(255, 255, 255, 0.35); }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .stat span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Checklist: What to click in 3 minutes */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .box h2 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+    }
+    .box-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    .click-list {
+      display: grid;
+      gap: 10px;
+    }
+    .click-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      transition: 0.16s;
+    }
+    .click-item:hover {
+      border-color: var(--border-gold);
+      transform: translateX(2px);
+    }
+    .click-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(242, 174, 6, 0.16);
+      color: #ffd25e;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .click-item strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .click-item small {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .arrow {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Why business works (short intrigue, no term-sheet spoilers) */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pillar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+    }
+    .pillar b {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .pillar p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer meeting prompt */
+    .footer-card {
+      background: linear-gradient(135deg, rgba(242, 174, 6, 0.14), var(--surface));
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+      text-align: center;
+      justify-items: center;
+    }
+    .footer-card h3 {
+      font-size: 19px;
+      font-weight: 900;
+    }
+    .footer-card p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillars { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .box { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- TOP -->
+    <header class="top">
+      <div class="logo">
+        <span class="logo-mark">MB</span>
+        <span>MotoBT Беларусь</span>
+      </div>
+      <span class="badge">● Живой продукт · motobt.by</span>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Сделали единое приложение для всех мотоциклистов Беларуси — <span>покликай до нашей встречи</span></h1>
+      <p>
+        Я не иду к тебе с «идеей на салфетке». <strong>motobt.by</strong> уже работает: маршруты по Беларуси с прогнозом погоды по километрам, мотоклубы и выезды колонной, <strong>269 реальных белорусских СТО, магазинов и мотошкол</strong>, ПДД РБ и цифровой Гараж. Ищу не просто деньги, а сильного партнёра из мототусовки, чтобы вместе забрать рынок РБ.
+      </p>
+      <div class="cta-row">
+        <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary">Открыть motobt.by и зарегистрироваться ↗</a>
+        <a href="#try" class="btn btn-outline">Что посмотреть за 3 минуты ↓</a>
+      </div>
+    </section>
+
+    <!-- QUICK FACTS -->
+    <section class="stats">
+      <div class="stat">
+        <b>450 000+</b>
+        <span>мотоциклов на учёте в РБ (Белстат)</span>
+      </div>
+      <div class="stat">
+        <b>269</b>
+        <span>белорусских компаний и 49 мотошкол уже в базе</span>
+      </div>
+      <div class="stat">
+        <b>60</b>
+        <span>маршрутов РБ с «Погодой в пути»</span>
+      </div>
+      <div class="stat">
+        <b>3 550+</b>
+        <span>страниц под законы и ПДД РБ (веб + App)</span>
+      </div>
+    </section>
+
+    <!-- 4 THINGS TO CLICK -->
+    <section id="try" class="box">
+      <h2>4 вещи, которые стоит покликать за 3 минуты</h2>
+      <p class="box-sub">Регистрация занимает 30 секунд — оцени продукт глазами мотоциклиста и предпринимателя:</p>
+
+      <div class="click-list">
+        <a class="click-item" href="https://motobt.by/marshruty" target="_blank" rel="noopener">
+          <div class="click-left">
+            <span class="num">1</span>
+            <div>
+              <strong>Маршруты и «Погода в пути»</strong>
+              <small>60 дорог Беларуси, дождь и температура по километрам пути, выгрузка в Яндекс Навигатор и GPX.</small>
+            </div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="click-item" href="https://motobt.by/kluby" target="_blank" rel="noopener">
+          <div class="click-left">
+            <span class="num">2</span>
+            <div>
+              <strong>Мотоклубы и выезды колонной</strong>
+              <small>Свой сайт клуба, QR-карты участников, роли, запись на выезд, ведущий/замыкающий и «Группа на карте».</small>
+            </div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="click-item" href="https://motobt.by/motobaza" target="_blank" rel="noopener">
+          <div class="click-left">
+            <span class="num">3</span>
+            <div>
+              <strong>Мотобаза Беларуси (269 компаний)</strong>
+              <small>Найди знакомый сервис, салон или мотошколу в Минске и областях — у каждого уже готов мини-сайт и онлайн-запись.</small>
+            </div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="click-item" href="https://motobt.by/kabinet-rajdera" target="_blank" rel="noopener">
+          <div class="click-left">
+            <span class="num">4</span>
+            <div>
+              <strong>Гараж, Шкаф экипировки и ПДД РБ</strong>
+              <small>Цифровой паспорт байка с историей для продажи, напоминания ОСГО/ТО и 40 билетов ПДД РБ.</small>
+            </div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BUSINESS INTRIGUE -->
+    <section class="box">
+      <h2>Почему это сильный бизнес, а не просто хобби</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <b>Веб-сайт + Приложение (Android/iOS)</b>
+          <p>Западные аналоги — только приложения без SEO. Наш сайт бесплатно собирает трафик из Google и Яндекса по Беларуси и переводит людей в приложение.</p>
+        </div>
+        <div class="pillar">
+          <b>Козырь для 49 мотошкол (MotoFlowX)</b>
+          <p>У нас уже есть своя CRM для мотошкол — раздаём её школам бесплатно в обмен на приток тысяч новых учеников прямо в MotoBT.</p>
+        </div>
+        <div class="pillar">
+          <b>Готовая B2B + B2C монетизация</b>
+          <p>Бизнес-аккаунты Мотобазы, Премиум клубов и райдеров, лиды на обучение и ТО, партнёрки ОСГО — биллинг уже заложен в продукте.</p>
+        </div>
+        <div class="pillar">
+          <b>Путь в ПВТ (1%) и 4 вертикали</b>
+          <p>Мотоциклы — первый флагман. На том же движке и юрлице дальше масштабируем «Охоту и рыбалку», «Активные хобби» и «Водный транспорт».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEETING CTA -->
+    <section class="footer-card">
+      <h3>Что обсудим на встрече</h3>
+      <p>
+        Если продукт тебе откликнется — встретимся на 30 минут. Покажу <strong>3-летнюю финмодель (3 сценария)</strong>, прозрачный вход траншами, схему ускоренного возврата инвестиций и роль партнёра.
+      </p>
+      <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary" style="flex:0 1 auto; min-width:260px;">Перейти на motobt.by ↗</a>
+    </section>
+  </main>
+</body>
+</html>
