@@ -4,412 +4,654 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>MotoBT Беларусь — Загляни внутрь до нашей встречи</title>
+  <title>MotoBT Беларусь — motobt.by</title>
   <style>
     :root {
-      --bg: #0b0c0e;
-      --surface: #141518;
-      --surface-2: #1c1e24;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-gold: rgba(242, 174, 6, 0.4);
+      --bg: #090a0c;
+      --surface: #121418;
+      --surface-2: #181b21;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(242, 174, 6, 0.38);
       --text: #f5f6f8;
-      --muted: rgba(245, 246, 248, 0.72);
+      --muted: rgba(245, 246, 248, 0.68);
       --accent: #f2ae06;
       --accent-hover: #ffc83d;
       --green: #3ddc97;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
-      background:
-        radial-gradient(80% 50% at 50% 0%, rgba(242, 174, 6, 0.14), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-      display: grid;
-      gap: 24px;
+    /* HERO FULL-BLEED */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
-
-    /* Header */
-    .top {
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% center;
+      transform: scale(1.02);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9, 10, 12, 0.94) 0%, rgba(9, 10, 12, 0.72) 45%, rgba(9, 10, 12, 0.22) 100%),
+        linear-gradient(180deg, rgba(9, 10, 12, 0.35) 0%, rgba(9, 10, 12, 0) 40%, rgba(9, 10, 12, 0.96) 100%);
+    }
+    .hero-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
     }
-    .logo {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
     }
-    .logo-mark {
-      width: 32px;
-      height: 32px;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: var(--accent);
-      color: #0b0c0e;
+      color: #090a0c;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 14px;
     }
-    .badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green);
-      background: rgba(61, 220, 151, 0.12);
-      border: 1px solid rgba(61, 220, 151, 0.3);
-      padding: 5px 12px;
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(245, 246, 248, 0.85);
+      background: rgba(9, 10, 12, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
       border-radius: 999px;
     }
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
 
-    /* Hero Card */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 26px;
-      padding: 32px 26px;
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 120px 24px 64px;
       display: grid;
-      gap: 18px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      gap: 20px;
+    }
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
     .hero h1 {
-      font-size: clamp(26px, 5vw, 38px);
-      line-height: 1.1;
+      font-size: clamp(34px, 5.4vw, 62px);
+      line-height: 1.04;
       font-weight: 900;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
+      max-width: 680px;
     }
-    .hero h1 span { color: var(--accent); }
-    .hero p {
-      font-size: 15.5px;
-      color: var(--muted);
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 4px;
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: rgba(245, 246, 248, 0.8);
+      max-width: 520px;
+      font-weight: 500;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 50px;
-      padding: 0 24px;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 28px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 15px;
-      transition: 0.18s;
+      font-size: 15.5px;
+      transition: 0.18s ease;
       cursor: pointer;
+      width: fit-content;
     }
     .btn-primary {
       background: var(--accent);
-      color: #0b0c0e;
-      box-shadow: 0 12px 30px rgba(242, 174, 6, 0.3);
-      flex: 1 1 260px;
+      color: #090a0c;
+      box-shadow: 0 14px 36px rgba(242, 174, 6, 0.34);
     }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      flex: 1 1 180px;
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
     }
-    .btn-outline:hover { border-color: rgba(255, 255, 255, 0.35); }
 
-    /* Stats strip */
-    .stats {
+    /* METRICS STRIP */
+    .strip {
+      border-bottom: 1px solid var(--border);
+      background: #0d0f13;
+    }
+    .strip-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 20px;
     }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 12px;
-      text-align: center;
+    .metric {
+      display: grid;
+      gap: 4px;
     }
-    .stat b {
-      display: block;
-      font-size: 20px;
+    .metric b {
+      font-size: clamp(26px, 3vw, 34px);
       font-weight: 900;
-      color: var(--accent);
-    }
-    .stat span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.3;
-    }
-
-    /* Checklist: What to click in 3 minutes */
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      display: grid;
-      gap: 14px;
-    }
-    .box h2 {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: -0.015em;
-    }
-    .box-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: -6px;
-    }
-
-    .click-list {
-      display: grid;
-      gap: 10px;
-    }
-    .click-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 16px;
-      transition: 0.16s;
-    }
-    .click-item:hover {
-      border-color: var(--border-gold);
-      transform: translateX(2px);
-    }
-    .click-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(242, 174, 6, 0.16);
-      color: #ffd25e;
-      font-weight: 900;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .click-item strong {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 800;
-    }
-    .click-item small {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .arrow {
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    /* Why business works (short intrigue, no term-sheet spoilers) */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .pillar {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: grid;
-      gap: 6px;
-    }
-    .pillar b {
-      font-size: 14.5px;
+      letter-spacing: -0.025em;
       color: var(--text);
     }
-    .pillar p {
+    .metric b span { color: var(--accent); }
+    .metric small {
       font-size: 13px;
       color: var(--muted);
     }
 
-    /* Footer meeting prompt */
-    .footer-card {
-      background: linear-gradient(135deg, rgba(242, 174, 6, 0.14), var(--surface));
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 24px;
+    /* MAIN CONTAINER */
+    .main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 72px 24px 96px;
       display: grid;
-      gap: 12px;
-      text-align: center;
-      justify-items: center;
-    }
-    .footer-card h3 {
-      font-size: 19px;
-      font-weight: 900;
-    }
-    .footer-card p {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 560px;
+      gap: 96px;
     }
 
-    @media (max-width: 600px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pillars { grid-template-columns: 1fr; }
-      .hero { padding: 24px 18px; }
-      .box { padding: 18px; }
+    /* VISUAL SHOWCASE BLOCKS */
+    .showcase {
+      display: grid;
+      grid-template-columns: 0.9fr 1.35fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .showcase.reverse {
+      grid-template-columns: 1.35fr 0.9fr;
+    }
+    .showcase.reverse .sc-copy { order: 2; }
+    .showcase.reverse .sc-visual { order: 1; }
+
+    .sc-copy {
+      display: grid;
+      gap: 14px;
+    }
+    .sc-num {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sc-copy h2 {
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .sc-copy p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: rgba(245, 246, 248, 0.86);
+    }
+
+    /* DEVICE FRAMES */
+    .sc-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glow {
+      position: absolute;
+      inset: 10% 10%;
+      background: radial-gradient(closest-side, rgba(242, 174, 6, 0.18), transparent);
+      filter: blur(44px);
+      pointer-events: none;
+    }
+    .browser-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141518;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .browser-frame:hover { transform: translateY(-4px); }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: #101216;
+      border-bottom: 1px solid var(--border);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .browser-url {
+      margin-left: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .browser-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Phone pair & floating phone */
+    .phone-pair {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 560px;
+    }
+    .phone-frame {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 6px solid #1e2128;
+      outline: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d0e11;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .phone-frame:hover { transform: translateY(-4px); }
+    .phone-frame.offset { margin-top: 28px; }
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .combo {
+      position: relative;
+      width: 100%;
+      padding-bottom: 28px;
+    }
+    .combo .phone-float {
+      position: absolute;
+      right: -12px;
+      bottom: 0;
+      width: 34%;
+      min-width: 150px;
+      max-width: 215px;
+      z-index: 3;
+    }
+
+    /* SCALE / BUSINESS ROW */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .biz-card.accent {
+      border-color: var(--border-gold);
+      background: linear-gradient(160deg, rgba(242, 174, 6, 0.1), var(--surface) 60%);
+    }
+    .biz-card b {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .biz-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* FINAL CTA */
+    .final {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid var(--border-gold);
+      background:
+        radial-gradient(60% 130% at 50% 0%, rgba(242, 174, 6, 0.22), transparent 70%),
+        var(--surface);
+      padding: 52px 28px;
+      text-align: center;
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+    .final h2 {
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      max-width: 620px;
+      line-height: 1.12;
+    }
+    .final p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 8, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+    }
+
+    @media (max-width: 900px) {
+      .strip-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .showcase, .showcase.reverse { grid-template-columns: 1fr; gap: 28px; }
+      .showcase.reverse .sc-copy { order: 1; }
+      .showcase.reverse .sc-visual { order: 2; }
+      .biz-grid { grid-template-columns: 1fr; }
+      .combo .phone-float { right: 8px; width: 38%; }
+    }
+    @media (max-width: 560px) {
+      .hero { min-height: 76vh; }
+      .hero-bg { object-position: 74% center; }
+      .hero-content { padding: 110px 18px 44px; }
+      .main { padding: 48px 18px 72px; gap: 64px; }
+      .phone-pair { gap: 12px; }
+      .phone-frame { border-width: 4px; border-radius: 20px; }
+      .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <!-- TOP -->
-    <header class="top">
-      <div class="logo">
-        <span class="logo-mark">MB</span>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-bg" src="assets/hero.webp" alt="Мотоциклисты Беларуси" />
+    <div class="hero-scrim"></div>
+
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-mark">MB</span>
         <span>MotoBT Беларусь</span>
       </div>
-      <span class="badge">● Живой продукт · motobt.by</span>
-    </header>
+      <span class="status-dot">motobt.by</span>
+    </div>
 
-    <!-- HERO -->
-    <section class="hero">
-      <h1>Сделали единое приложение для всех мотоциклистов Беларуси — <span>покликай до нашей встречи</span></h1>
-      <p>
-        Я не иду к тебе с «идеей на салфетке». <strong>motobt.by</strong> уже работает: маршруты по Беларуси с прогнозом погоды по километрам, мотоклубы и выезды колонной, <strong>269 реальных белорусских СТО, магазинов и мотошкол</strong>, ПДД РБ и цифровой Гараж. Ищу не просто деньги, а сильного партнёра из мототусовки, чтобы вместе забрать рынок РБ.
-      </p>
-      <div class="cta-row">
-        <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary">Открыть motobt.by и зарегистрироваться ↗</a>
-        <a href="#try" class="btn btn-outline">Что посмотреть за 3 минуты ↓</a>
-      </div>
-    </section>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Веб-сайт и приложение · Android / iOS</span>
+      <h1>Единая платформа для мотоциклистов Беларуси</h1>
+      <p class="hero-sub">Маршруты, клубы, 269 сервисов и магазинов, ПДД РБ и цифровой гараж — всё уже работает.</p>
+      <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary">Открыть motobt.by →</a>
+    </div>
+  </section>
 
-    <!-- QUICK FACTS -->
-    <section class="stats">
-      <div class="stat">
-        <b>450 000+</b>
-        <span>мотоциклов на учёте в РБ (Белстат)</span>
+  <!-- 4 NUMBERS -->
+  <section class="strip">
+    <div class="strip-inner">
+      <div class="metric">
+        <b>450 000<span>+</span></b>
+        <small>мотоциклов на учёте в Беларуси</small>
       </div>
-      <div class="stat">
+      <div class="metric">
         <b>269</b>
-        <span>белорусских компаний и 49 мотошкол уже в базе</span>
+        <small>реальных компаний и 49 мотошкол в базе</small>
       </div>
-      <div class="stat">
+      <div class="metric">
         <b>60</b>
-        <span>маршрутов РБ с «Погодой в пути»</span>
+        <small>маршрутов РБ с «Погодой в пути»</small>
       </div>
-      <div class="stat">
-        <b>3 550+</b>
-        <span>страниц под законы и ПДД РБ (веб + App)</span>
+      <div class="metric">
+        <b>3 550<span>+</span></b>
+        <small>страниц под законы и ПДД РБ</small>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 4 THINGS TO CLICK -->
-    <section id="try" class="box">
-      <h2>4 вещи, которые стоит покликать за 3 минуты</h2>
-      <p class="box-sub">Регистрация занимает 30 секунд — оцени продукт глазами мотоциклиста и предпринимателя:</p>
+  <!-- VISUAL SHOWCASES -->
+  <main class="main">
 
-      <div class="click-list">
-        <a class="click-item" href="https://motobt.by/marshruty" target="_blank" rel="noopener">
-          <div class="click-left">
-            <span class="num">1</span>
-            <div>
-              <strong>Маршруты и «Погода в пути»</strong>
-              <small>60 дорог Беларуси, дождь и температура по километрам пути, выгрузка в Яндекс Навигатор и GPX.</small>
-            </div>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a class="click-item" href="https://motobt.by/kluby" target="_blank" rel="noopener">
-          <div class="click-left">
-            <span class="num">2</span>
-            <div>
-              <strong>Мотоклубы и выезды колонной</strong>
-              <small>Свой сайт клуба, QR-карты участников, роли, запись на выезд, ведущий/замыкающий и «Группа на карте».</small>
-            </div>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a class="click-item" href="https://motobt.by/motobaza" target="_blank" rel="noopener">
-          <div class="click-left">
-            <span class="num">3</span>
-            <div>
-              <strong>Мотобаза Беларуси (269 компаний)</strong>
-              <small>Найди знакомый сервис, салон или мотошколу в Минске и областях — у каждого уже готов мини-сайт и онлайн-запись.</small>
-            </div>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a class="click-item" href="https://motobt.by/kabinet-rajdera" target="_blank" rel="noopener">
-          <div class="click-left">
-            <span class="num">4</span>
-            <div>
-              <strong>Гараж, Шкаф экипировки и ПДД РБ</strong>
-              <small>Цифровой паспорт байка с историей для продажи, напоминания ОСГО/ТО и 40 билетов ПДД РБ.</small>
-            </div>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
+    <!-- 1. ROUTES & WEATHER -->
+    <section class="showcase">
+      <div class="sc-copy">
+        <span class="sc-num">01 · Маршруты и погода</span>
+        <h2>Дороги Беларуси и прогноз по километрам пути</h2>
+        <p>Показывает дождь, ветер и температуру на каждом участке маршрута, отмечает заказники и погранзоны, открывается в навигаторе в один клик.</p>
+        <div class="chips">
+          <span class="chip">60 дорог РБ</span>
+          <span class="chip">Погода в пути</span>
+          <span class="chip">GPX и Навигатор</span>
+          <span class="chip">223 особые зоны</span>
+        </div>
       </div>
-    </section>
-
-    <!-- BUSINESS INTRIGUE -->
-    <section class="box">
-      <h2>Почему это сильный бизнес, а не просто хобби</h2>
-      <div class="pillars">
-        <div class="pillar">
-          <b>Веб-сайт + Приложение (Android/iOS)</b>
-          <p>Западные аналоги — только приложения без SEO. Наш сайт бесплатно собирает трафик из Google и Яндекса по Беларуси и переводит людей в приложение.</p>
-        </div>
-        <div class="pillar">
-          <b>Козырь для 49 мотошкол (MotoFlowX)</b>
-          <p>У нас уже есть своя CRM для мотошкол — раздаём её школам бесплатно в обмен на приток тысяч новых учеников прямо в MotoBT.</p>
-        </div>
-        <div class="pillar">
-          <b>Готовая B2B + B2C монетизация</b>
-          <p>Бизнес-аккаунты Мотобазы, Премиум клубов и райдеров, лиды на обучение и ТО, партнёрки ОСГО — биллинг уже заложен в продукте.</p>
-        </div>
-        <div class="pillar">
-          <b>Путь в ПВТ (1%) и 4 вертикали</b>
-          <p>Мотоциклы — первый флагман. На том же движке и юрлице дальше масштабируем «Охоту и рыбалку», «Активные хобби» и «Водный транспорт».</p>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/route-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/route-d.webp" alt="Маршруты Беларуси в MotoBT" loading="lazy" />
+          </div>
+          <div class="phone-frame phone-float" data-zoom="assets/weather.webp">
+            <img src="assets/weather.webp" alt="Погода в пути" loading="lazy" />
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MEETING CTA -->
-    <section class="footer-card">
-      <h3>Что обсудим на встрече</h3>
-      <p>
-        Если продукт тебе откликнется — встретимся на 30 минут. Покажу <strong>3-летнюю финмодель (3 сценария)</strong>, прозрачный вход траншами, схему ускоренного возврата инвестиций и роль партнёра.
-      </p>
-      <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary" style="flex:0 1 auto; min-width:260px;">Перейти на motobt.by ↗</a>
+    <!-- 2. CLUBS -->
+    <section class="showcase reverse">
+      <div class="sc-copy">
+        <span class="sc-num">02 · Мотоклубы</span>
+        <h2>Свой сайт клуба и выезды колонной</h2>
+        <p>Состав, 20 ролей, QR-карты участников, запись на выезд с ведущим и замыкающим, «Группа на карте» — вместо хаоса в чатах.</p>
+        <div class="chips">
+          <span class="chip">30 клубов РБ в базе</span>
+          <span class="chip">QR-карты</span>
+          <span class="chip">Колонна на карте</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/club-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/club-d.webp" alt="Страница мотоклуба" loading="lazy" />
+          </div>
+          <div class="phone-frame phone-float" data-zoom="assets/club-event.webp">
+            <img src="assets/club-event.webp" alt="Выезд колонной" loading="lazy" />
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- 3. MOTOBAZA -->
+    <section class="showcase">
+      <div class="sc-copy">
+        <span class="sc-num">03 · Мотобаза · B2B</span>
+        <h2>269 белорусских компаний уже на карте</h2>
+        <p>СТО, магазины запчастей и экипировки, мотосалоны и 49 мотошкол по Минску и всем 6 областям. У каждой компании — свой мини-сайт, прайс в BYN, онлайн-запись и чат.</p>
+        <div class="chips">
+          <span class="chip">15 рубрик</span>
+          <span class="chip">Минск + 6 областей</span>
+          <span class="chip">Онлайн-запись и УНП</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="browser-frame" data-zoom="assets/motobaza-d.webp">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="browser-url">motobt.by</span>
+          </div>
+          <img src="assets/motobaza-d.webp" alt="Мотобаза Беларуси для компаний" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GARAGE & GEAR -->
+    <section class="showcase reverse">
+      <div class="sc-copy">
+        <span class="sc-num">04 · Гараж и экипировка</span>
+        <h2>Цифровой паспорт байка и напоминания</h2>
+        <p>Номера BY, сроки ОСГО и Белтехосмотра, расходы на ТО в BYN, передача истории покупателю при продаже и «Шкаф райдера».</p>
+        <div class="chips">
+          <span class="chip">ОСГО и ТО</span>
+          <span class="chip">История для продажи</span>
+          <span class="chip">40 билетов ПДД РБ</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="phone-pair">
+          <div class="phone-frame" data-zoom="assets/garage-m.webp">
+            <img src="assets/garage-m.webp" alt="Гараж с номерами BY" loading="lazy" />
+          </div>
+          <div class="phone-frame offset" data-zoom="assets/gear-m.webp">
+            <img src="assets/gear-m.webp" alt="Шкаф экипировки райдера" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHY BUSINESS -->
+    <section style="display:grid; gap:24px;">
+      <div style="display:grid; gap:8px;">
+        <span class="sc-num">05 · Масштаб и преимущества</span>
+        <h2 style="font-size:clamp(26px, 3.2vw, 36px); font-weight:900; letter-spacing:-0.025em;">На чём строится рост</h2>
+      </div>
+      <div class="biz-grid">
+        <div class="biz-card">
+          <b>Сайт + Приложение</b>
+          <p>Конкуренты делают только App. Наш сайт бесплатно собирает трафик из Google и Яндекса по Беларуси и переводит людей в приложение.</p>
+        </div>
+        <div class="biz-card accent">
+          <b>CRM MotoFlowX для 49 мотошкол</b>
+          <p>Собственная CRM для мотошкол отдаётся бесплатно — личный кабинет каждого ученика и ПДД работают внутри MotoBT.</p>
+        </div>
+        <div class="biz-card">
+          <b>ПВТ (1%) и 4 вертикали</b>
+          <p>Мотоциклы — первый продукт. На этом же движке и юрлице дальше запускаются «Охота и рыбалка», активные хобби и водный транспорт.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <h2>Посмотри продукт вживую</h2>
+      <p>Зайди на сайт, покликай разделы — цифры, модель и условия обсудим лично.</p>
+      <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary">Открыть motobt.by →</a>
+    </section>
+
   </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lb" aria-hidden="true">
+    <img id="lbImg" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const lb = document.getElementById('lb');
+      const lbImg = document.getElementById('lbImg');
+      document.querySelectorAll('[data-zoom]').forEach(el => {
+        el.addEventListener('click', () => {
+          lbImg.src = el.getAttribute('data-zoom');
+          lb.classList.add('open');
+        });
+      });
+      lb.addEventListener('click', () => lb.classList.remove('open'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
 </body>
 </html>
