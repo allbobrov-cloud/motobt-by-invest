@@ -11,9 +11,9 @@
       --surface: #121418;
       --surface-2: #191c22;
       --border: rgba(255, 255, 255, 0.1);
-      --border-gold: rgba(242, 174, 6, 0.4);
+      --border-gold: rgba(242, 174, 6, 0.42);
       --text: #f5f6f8;
-      --muted: rgba(245, 246, 248, 0.68);
+      --muted: rgba(245, 246, 248, 0.7);
       --accent: #f2ae06;
       --accent-hover: #ffc83d;
       --green: #3ddc97;
@@ -32,7 +32,6 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* APP SHELL */
     .deck-shell {
       height: 100dvh;
       display: grid;
@@ -47,7 +46,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 24px;
-      background: rgba(9, 10, 12, 0.9);
+      background: rgba(9, 10, 12, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       z-index: 20;
@@ -98,15 +97,12 @@
     .curr-btn.active { background: var(--accent); color: #090a0c; }
 
     /* STAGE */
-    .stage {
-      position: relative;
-      overflow: hidden;
-    }
+    .stage { position: relative; overflow: hidden; }
     .slide {
       position: absolute;
       inset: 0;
       overflow-y: auto;
-      padding: 28px 24px;
+      padding: 26px 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -115,23 +111,17 @@
       transform: translateX(28px);
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
-    .slide.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(0);
-    }
-    .slide.prev {
-      transform: translateX(-28px);
-    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+    .slide.prev { transform: translateX(-28px); }
     .slide-inner {
       width: 100%;
       max-width: 1140px;
       margin: auto;
       display: grid;
-      gap: 24px;
+      gap: 22px;
     }
 
-    /* COMMON TYPOGRAPHY */
+    /* TYPOGRAPHY */
     .eyebrow {
       font-size: 12px;
       font-weight: 800;
@@ -145,16 +135,18 @@
       font-weight: 900;
       letter-spacing: -0.03em;
     }
+    .h1 span { color: var(--accent); }
     .h2 {
-      font-size: clamp(24px, 3.4vw, 40px);
-      line-height: 1.08;
+      font-size: clamp(24px, 3.3vw, 38px);
+      line-height: 1.09;
       font-weight: 900;
       letter-spacing: -0.025em;
     }
     .lead {
-      font-size: clamp(15px, 1.8vw, 18px);
+      font-size: clamp(15px, 1.75vw, 18px);
       color: var(--muted);
-      max-width: 660px;
+      max-width: 700px;
+      line-height: 1.5;
     }
     .btn {
       display: inline-flex;
@@ -174,7 +166,7 @@
     .btn-primary {
       background: var(--accent);
       color: #090a0c;
-      box-shadow: 0 12px 32px rgba(242, 174, 6, 0.32);
+      box-shadow: 0 12px 32px rgba(242, 174, 6, 0.34);
     }
     .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-ghost {
@@ -184,10 +176,8 @@
     }
     .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.35); }
 
-    /* SLIDE 1: FULL HERO */
-    .slide-hero {
-      padding: 0;
-    }
+    /* SLIDE 1 & 12: FULL HERO */
+    .slide-hero { padding: 0; }
     .hero-box {
       position: relative;
       width: 100%;
@@ -209,8 +199,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(9, 10, 12, 0.94) 0%, rgba(9, 10, 12, 0.72) 48%, rgba(9, 10, 12, 0.25) 100%),
-        linear-gradient(180deg, rgba(9, 10, 12, 0.2) 0%, rgba(9, 10, 12, 0.92) 100%);
+        linear-gradient(90deg, rgba(9, 10, 12, 0.95) 0%, rgba(9, 10, 12, 0.74) 48%, rgba(9, 10, 12, 0.25) 100%),
+        linear-gradient(180deg, rgba(9, 10, 12, 0.25) 0%, rgba(9, 10, 12, 0.92) 100%);
     }
     .hero-inner {
       position: relative;
@@ -220,31 +210,49 @@
       margin: 0 auto;
       padding: 40px 24px;
       display: grid;
-      gap: 22px;
+      gap: 20px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(242, 174, 6, 0.14);
+      border: 1px solid rgba(242, 174, 6, 0.4);
+      color: #ffd25e;
+      font-size: 12.5px;
+      font-weight: 800;
     }
     .hero-kpis {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 220px));
+      grid-template-columns: repeat(3, minmax(0, 260px));
       gap: 14px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .hk {
-      background: rgba(9, 10, 12, 0.65);
-      backdrop-filter: blur(10px);
+      background: rgba(9, 10, 12, 0.7);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 16px 18px;
     }
-    .hk b { display: block; font-size: 26px; font-weight: 900; color: var(--accent); }
+    .hk.gold { border-color: var(--border-gold); }
+    .hk b { display: block; font-size: 24px; font-weight: 900; color: var(--accent); }
     .hk span { font-size: 12.5px; color: var(--muted); }
 
-    /* SPLIT LAYOUTS */
+    /* LAYOUTS & CARDS */
     .split {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 28px;
       align-items: center;
     }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
     .photo-card {
       position: relative;
       border-radius: 22px;
@@ -258,15 +266,10 @@
       position: absolute;
       left: 0; right: 0; bottom: 0;
       padding: 18px 20px;
-      background: linear-gradient(180deg, transparent, rgba(9, 10, 12, 0.92) 70%);
-      font-size: 14px;
+      background: linear-gradient(180deg, transparent, rgba(9, 10, 12, 0.94) 70%);
+      font-size: 13.5px;
       font-weight: 700;
     }
-
-    /* STAT TILES */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
     .tile {
       background: var(--surface);
@@ -274,28 +277,38 @@
       border-radius: 18px;
       padding: 20px;
       display: grid;
-      gap: 6px;
+      gap: 7px;
       align-content: start;
     }
     .tile.gold { border-color: var(--border-gold); background: linear-gradient(155deg, rgba(242,174,6,0.12), var(--surface) 60%); }
     .tile.green { border-color: rgba(61,220,151,0.35); background: linear-gradient(155deg, rgba(61,220,151,0.1), var(--surface) 60%); }
-    .tile .big { font-size: clamp(24px, 2.8vw, 32px); font-weight: 900; letter-spacing: -0.02em; }
+    .tile .big { font-size: clamp(23px, 2.7vw, 31px); font-weight: 900; letter-spacing: -0.02em; }
     .tile .big.accent { color: var(--accent); }
     .tile .big.green { color: var(--green); }
     .tile h3 { font-size: 16px; font-weight: 800; }
     .tile p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 
-    /* SLIDE 3: INTERACTIVE PRODUCT VIEWER */
+    /* CHIPS */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: rgba(245, 246, 248, 0.86);
+    }
+    .chip.gold { background: rgba(242, 174, 6, 0.14); border-color: rgba(242, 174, 6, 0.35); color: #ffd25e; }
+
+    /* SLIDE 3: VIEWER */
     .viewer {
       display: grid;
       grid-template-columns: 0.72fr 1.28fr;
       gap: 24px;
       align-items: center;
     }
-    .v-tabs {
-      display: grid;
-      gap: 8px;
-    }
+    .v-tabs { display: grid; gap: 8px; }
     .v-tab {
       text-align: left;
       background: var(--surface);
@@ -309,10 +322,7 @@
       gap: 2px;
     }
     .v-tab:hover { border-color: rgba(255,255,255,0.28); }
-    .v-tab.active {
-      border-color: var(--accent);
-      background: rgba(242, 174, 6, 0.13);
-    }
+    .v-tab.active { border-color: var(--accent); background: rgba(242, 174, 6, 0.13); }
     .v-tab b { font-size: 14.5px; font-weight: 800; }
     .v-tab span { font-size: 12px; color: var(--muted); }
     .v-screen {
@@ -333,49 +343,37 @@
       justify-content: center;
       max-height: 50vh;
     }
-    .v-img-wrap img {
-      max-height: 50vh;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-    }
-    .v-caption {
-      font-size: 14px;
-      color: var(--muted);
-      padding: 0 4px;
-    }
+    .v-img-wrap img { max-height: 50vh; width: auto; max-width: 100%; object-fit: contain; }
+    .v-caption { font-size: 14px; color: var(--muted); padding: 0 4px; }
     .v-caption strong { color: var(--text); }
 
-    /* SLIDE 4: FUNNEL VISUAL */
-    .funnel-steps {
-      display: grid;
-      gap: 12px;
-    }
+    /* FUNNEL */
+    .funnel-steps { display: grid; gap: 11px; }
     .f-step {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 15px 18px;
     }
     .f-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: var(--accent);
       color: #090a0c;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 15px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .f-step b { display: block; font-size: 15.5px; }
+    .f-step b { display: block; font-size: 15px; margin-bottom: 2px; }
     .f-step span { font-size: 13px; color: var(--muted); }
 
-    /* SLIDE 5: MATRIX */
+    /* MATRIX */
     .matrix {
       width: 100%;
       border-collapse: collapse;
@@ -385,27 +383,40 @@
       border: 1px solid var(--border);
     }
     .matrix th, .matrix td {
-      padding: 16px 18px;
+      padding: 13px 14px;
       text-align: center;
       border-bottom: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .matrix th:first-child, .matrix td:first-child { text-align: left; font-weight: 700; }
-    .matrix thead th {
-      background: var(--surface-2);
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-    .matrix .col-us {
-      background: rgba(242, 174, 6, 0.1);
-      color: #ffd25e;
-      font-weight: 900;
-    }
-    .yes { color: var(--green); font-weight: 900; font-size: 18px; }
-    .no { color: rgba(255,255,255,0.22); font-size: 16px; }
-    .part { color: var(--muted); font-size: 12.5px; }
+    .matrix thead th { background: var(--surface-2); font-size: 13px; font-weight: 800; }
+    .matrix .col-us { background: rgba(242, 174, 6, 0.11); color: #ffd25e; font-weight: 900; }
+    .yes { color: var(--green); font-weight: 900; font-size: 17px; }
+    .no { color: rgba(255,255,255,0.22); font-size: 15px; }
+    .part { color: var(--muted); font-size: 12px; }
 
-    /* SLIDE 7: CALCULATOR */
+    /* BUDGET LIST (TRANCHE SLIDES) */
+    .budget-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .budget-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .budget-list li span { color: var(--muted); }
+    .budget-list li strong { color: var(--text); white-space: nowrap; }
+
+    /* CALCULATOR */
     .calc-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.25fr;
@@ -460,10 +471,9 @@
     .bar-prof { height: 100%; background: var(--green); transition: width 0.25s; }
     .y-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
 
-    /* SLIDE 8: WATERFALL */
     .split-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
 
-    /* SLIDE 10: 4 VERTICALS WITH GENERATED PHOTOS */
+    /* 4 VERTICALS */
     .v-cards {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -480,43 +490,23 @@
       align-items: flex-end;
     }
     .v-card.first { border-color: var(--border-gold); }
-    .v-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
+    .v-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .v-card:hover img { transform: scale(1.06); }
     .v-card-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(9,10,12,0.15) 0%, rgba(9,10,12,0.5) 55%, rgba(9,10,12,0.96) 100%);
     }
-    .v-card-body {
-      position: relative;
-      z-index: 2;
-      padding: 18px;
-      display: grid;
-      gap: 4px;
-    }
+    .v-card-body { position: relative; z-index: 2; padding: 18px; display: grid; gap: 4px; }
     .v-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(6px);
-      margin-bottom: 4px;
+      display: inline-block; width: fit-content; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.14); backdrop-filter: blur(6px); margin-bottom: 4px;
     }
     .v-badge.live { background: rgba(61,220,151,0.22); color: var(--green); }
     .v-card-body b { font-size: 17px; font-weight: 900; }
     .v-card-body span { font-size: 12.5px; color: rgba(245,246,248,0.78); }
 
-    /* BOTTOM NAV BAR */
+    /* BOTTOM NAV */
     .bottombar {
       display: flex;
       align-items: center;
@@ -546,26 +536,12 @@
     .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .nav-btn.next { background: var(--accent); color: #090a0c; border-color: var(--accent); }
     .nav-btn.next:hover:not(:disabled) { background: var(--accent-hover); color: #090a0c; }
-    .dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .dots { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; }
     .dot-btn {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      border: 0;
-      background: rgba(255,255,255,0.2);
-      cursor: pointer;
-      transition: 0.2s;
+      width: 9px; height: 9px; border-radius: 999px; border: 0;
+      background: rgba(255,255,255,0.2); cursor: pointer; transition: 0.2s;
     }
-    .dot-btn.active {
-      width: 28px;
-      background: var(--accent);
-    }
+    .dot-btn.active { width: 26px; background: var(--accent); }
 
     @media (max-width: 900px) {
       .split, .viewer, .calc-grid { grid-template-columns: 1fr; }
@@ -577,9 +553,8 @@
     }
     @media (max-width: 560px) {
       .hero-kpis, .grid-2, .grid-3, .grid-4, .v-cards { grid-template-columns: 1fr; }
-      .topbar { padding: 10px 14px; }
-      .bottombar { padding: 10px 14px; }
-      .matrix th, .matrix td { padding: 10px 6px; font-size: 12px; }
+      .topbar, .bottombar { padding: 10px 14px; }
+      .matrix th, .matrix td { padding: 9px 5px; font-size: 11.5px; }
     }
   </style>
 </head>
@@ -592,7 +567,7 @@
         <span class="brand-mark">MB</span>
         <span>MotoBT Беларусь</span>
       </div>
-      <div class="slide-counter"><b id="curNum">01</b> / 10</div>
+      <div class="slide-counter"><b id="curNum">01</b> / 12</div>
       <div class="curr-switch" role="group" aria-label="Валюта">
         <button class="curr-btn active" data-curr="USD">USD $</button>
         <button class="curr-btn" data-curr="BYN">BYN</button>
@@ -600,26 +575,28 @@
       </div>
     </header>
 
-    <!-- SLIDES STAGE -->
+    <!-- STAGE -->
     <main class="stage" id="stage">
 
-      <!-- SLIDE 1: HERO -->
+      <!-- SLIDE 1: HOOK HERO -->
       <section class="slide slide-hero active" data-title="Старт">
         <div class="hero-box">
           <img class="hero-bg" src="assets/hero.webp" alt="MotoBT Беларусь" />
           <div class="hero-scrim"></div>
           <div class="hero-inner">
-            <span class="eyebrow">Партнёрство и запуск · motobt.by</span>
-            <h1 class="h1">Первая мото-экосистема<br/>Беларуси — уже готова</h1>
-            <p class="lead">Веб + Android/iOS, 269 компаний, 49 мотошкол, 60 маршрутов и собственная CRM. Вход в готовый продукт стоимостью создания $80–150k.</p>
+            <span class="hero-pill">● Готовый актив · Веб + iOS / Android · Запуск в Беларуси</span>
+            <h1 class="h1">Забираем <span>весь моторынок Беларуси</span><br/>с уже готовым продуктом</h1>
+            <p class="lead">
+              Ты не вкладываешь в разработку с нуля — платформа стоимостью создания <strong>$120 000 – $150 000+</strong> уже построена. Инвестиции идут только в запуск, продвижение и захват рынка.
+            </p>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="goSlide(1)">Смотреть презентацию →</button>
+              <button class="btn btn-primary" onclick="goSlide(1)">Смотреть предложение →</button>
               <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-ghost">Открыть motobt.by ↗</a>
             </div>
             <div class="hero-kpis">
-              <div class="hk"><b>450 000+</b><span>байков на учёте в РБ</span></div>
-              <div class="hk"><b data-money="25000">$25 000</b><span>раунд · 3 транша по KPI</span></div>
-              <div class="hk"><b>~2,2 года</b><span>возврат 100% тела (70/30)</span></div>
+              <div class="hk gold"><b>$120–150k+</b><span>стоимость создания продукта с нуля — уже готово</span></div>
+              <div class="hk"><b>269 компаний</b><span>и 49 мотошкол Беларуси уже в базе</span></div>
+              <div class="hk"><b data-money="25000">$25 000</b><span>вход 3 траншами · возврат 100% по 70/30</span></div>
             </div>
           </div>
         </div>
@@ -630,34 +607,35 @@
         <div class="slide-inner">
           <div>
             <span class="eyebrow">Слайд 02 · Рынок Беларуси</span>
-            <h2 class="h2">Живой растущий рынок без единой площадки</h2>
+            <h2 class="h2">450 000 байков на учёте — около половины реально катают</h2>
+            <p class="lead">Честная оценка без надутых цифр: часть старой техники стоит в гаражах, но даже половина парка — это ~225 000 живых райдеров. Наша цель на 1-й год — всего 10 000 человек (&lt;5% активных).</p>
           </div>
           <div class="split">
             <div class="grid-2">
               <div class="tile gold">
-                <div class="big accent">450 000+</div>
-                <h3>На учёте в РБ</h3>
-                <p>Официальные данные Белстат и ГАИ МВД · прирост +15 800 за год.</p>
+                <div class="big accent">~225 000</div>
+                <h3>Активных райдеров</h3>
+                <p>Половина от 450 000+ ед. на учёте по Белстату (+15 800 за прошлый год).</p>
               </div>
               <div class="tile">
                 <div class="big">4 000+</div>
                 <h3>На одном Открытии</h3>
-                <p>Столько байкеров собирает колонна в Минске за один день.</p>
+                <p>Столько мотоциклистов собирает колонна в Минске за один день.</p>
               </div>
               <div class="tile">
                 <div class="big">500–760 BYN</div>
                 <h3>Чек мотошколы</h3>
-                <p>1 ученик с MotoBT окупает школе 4 месяца платной подписки.</p>
+                <p>1 ученик с MotoBT окупает школе 4 месяца платного размещения.</p>
               </div>
               <div class="tile green">
                 <div class="big green">10 000</div>
-                <h3>Цель на 1-й год</h3>
-                <p>Реалистичная доля 12–25% от активного интернет-ядра РБ.</p>
+                <h3>Цель Года 1</h3>
+                <p>Менее 5% активной аудитории страны — абсолютно достижимо.</p>
               </div>
             </div>
             <div class="photo-card">
               <img src="assets/route-d.webp" alt="Маршруты Беларуси" />
-              <div class="photo-caption">Аудитория размазана по десяткам Telegram-чатов — мы собираем её в одном месте.</div>
+              <div class="photo-caption">Аудитория размазана по десяткам Telegram-чатов — единой площадки в стране нет.</div>
             </div>
           </div>
         </div>
@@ -667,8 +645,8 @@
       <section class="slide" data-title="Продукт">
         <div class="slide-inner">
           <div>
-            <span class="eyebrow">Слайд 03 · Готовый продукт (кликабельно)</span>
-            <h2 class="h2">Нажимайте на разделы — всё уже работает</h2>
+            <span class="eyebrow">Слайд 03 · Готовый продукт (нажимайте на разделы)</span>
+            <h2 class="h2">Всё это уже реализовано и работает</h2>
           </div>
           <div class="viewer">
             <div class="v-tabs" id="vTabs">
@@ -676,7 +654,7 @@
                 <b>01. Живая карта и Мотомир</b><span>Онлайн-локация, встречи, «Покатаю»</span>
               </button>
               <button class="v-tab" data-img="assets/weather.webp" data-cap="<strong>Погода в пути:</strong> дождь, ветер и температура по километрам маршрута + 60 дорог РБ и 223 особые зоны.">
-                <b>02. Маршруты и «Погода в пути»</b><span>60 дорог РБ, GPX, Яндекс Навигатор</span>
+                <b>02. Маршруты и «Погода в пути»</b><span>60 дорог РБ, GPX, Навигатор</span>
               </button>
               <button class="v-tab" data-img="assets/club-d.webp" data-cap="<strong>Мотоклубы (30 в базе):</strong> свой сайт клуба, 20 ролей, QR-карты участников и выезды колонной на карте.">
                 <b>03. Мотоклубы и колонна</b><span>Готовая CRM для 30+ клубов Беларуси</span>
@@ -704,35 +682,38 @@
       <!-- SLIDE 4: MOTOFLOWX -->
       <section class="slide" data-title="MotoFlowX">
         <div class="slide-inner">
-          <div>
-            <span class="eyebrow">Слайд 04 · Главный козырь привлечения</span>
-            <h2 class="h2">Бесплатная CRM MotoFlowX для 49 мотошкол РБ</h2>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+            <div>
+              <span class="eyebrow">Слайд 04 · Козырь · Собственная CRM для мотошкол</span>
+              <h2 class="h2">MotoFlowX для 49 мотошкол Беларуси</h2>
+            </div>
+            <a href="https://motoflowx.ru" target="_blank" rel="noopener" class="btn btn-primary" style="min-height:42px; padding:0 18px;">Открыть motoflowx.ru ↗</a>
           </div>
           <div class="split">
             <div class="photo-card">
               <img src="assets/motoschool.jpg" alt="Площадка мотошколы" />
-              <div class="photo-caption">Собственная CRM (аналог YCLIENTS) с готовым мостом в MotoBT.</div>
+              <div class="photo-caption">Готовая CRM (расписание, инструкторы, мотопарк, финансы, сайт) с рабочим мостом в MotoBT.</div>
             </div>
             <div class="funnel-steps">
-              <div class="f-step">
-                <span class="f-num">1</span>
+              <div class="f-step" style="border-color: var(--border-gold);">
+                <span class="f-num">А</span>
                 <div>
-                  <b>Отдаём MotoFlowX школам за 0 BYN</b>
-                  <span>Расписание площадок, инструкторы, мотопарк, финансы и сайт школы — вместо Excel.</span>
+                  <b>Вариант «Бесплатно за трафик» (CAC ≈ $0)</b>
+                  <span>Раздаём MotoFlowX школам бесплатно в обмен на то, что личный кабинет ученика и ПДД работают внутри MotoBT — даёт 2 000–5 000+ новых райдеров/год бесплатно.</span>
                 </div>
               </div>
               <div class="f-step">
-                <span class="f-num">2</span>
+                <span class="f-num" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border);">Б</span>
                 <div>
-                  <b>Ученики заходят через MotoBT</b>
-                  <span>Личный кабинет курсанта, чат с инструктором и 40 билетов ПДД РБ живут внутри motobt.by.</span>
+                  <b>Вариант «Платная CRM-подписка»</b>
+                  <span>Либо оставляем MotoFlowX как отдельный платный B2B-продукт для мотошкол (дополнительная регулярная выручка).</span>
                 </div>
               </div>
-              <div class="f-step" style="border-color: rgba(61,220,151,0.4);">
-                <span class="f-num" style="background:var(--green);">3</span>
+              <div class="f-step" style="border-color: rgba(61,220,151,0.38);">
+                <span class="f-num" style="background:var(--green);">✓</span>
                 <div>
-                  <b>2 000 – 5 000+ новых райдеров/год (CAC ≈ $0)</b>
-                  <span>Самая горячая аудитория — прямо перед покупкой первого байка, шлема, ОСГО и ТО.</span>
+                  <b>Оба варианта работают на MotoBT</b>
+                  <span>Кабинет курсанта и переписка с инструктором уже технически связаны с MotoBT — новичок заходит в экосистему до покупки первого байка.</span>
                 </div>
               </div>
             </div>
@@ -740,55 +721,78 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: COMPETITIVE MATRIX -->
-      <section class="slide" data-title="Конкуренты">
+      <!-- SLIDE 5: REAL BELARUS COMPETITORS -->
+      <section class="slide" data-title="Конкуренты РБ">
         <div class="slide-inner">
           <div>
-            <span class="eyebrow">Слайд 05 · Почему нас не догонят</span>
-            <h2 class="h2">Сайт (SEO) + Приложение + Локальная база РБ</h2>
+            <span class="eyebrow">Слайд 05 · Объективное сравнение в Беларуси</span>
+            <h2 class="h2">Живые мото-площадки РБ vs MotoBT Беларусь</h2>
+            <p class="lead">Честная оценка: у каждого игрока в Беларуси есть своя сильная фишка, но ни один не закрывает все задачи райдера и бизнеса в одном продукте.</p>
           </div>
           <table class="matrix">
             <thead>
               <tr>
-                <th>Преимущество</th>
+                <th>Функционал</th>
                 <th class="col-us">MotoBT Беларусь</th>
-                <th>REVER / Calimoto</th>
-                <th>av.by / Onlíner</th>
-                <th>DRIVE2</th>
+                <th>Motospot (РБ)</th>
+                <th>MotoJourney (РБ)</th>
+                <th>Bike.by (РБ)</th>
+                <th>TG «Байкеры Беларуси»</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Веб-сайт (3 550+ стр. SEO) + App</td>
+                <td>Полноценный веб-сайт (SEO) + App</td>
                 <td class="col-us"><span class="yes">✓</span></td>
                 <td><span class="part">Только App</span></td>
-                <td><span class="yes">✓</span></td>
-                <td><span class="yes">✓</span></td>
+                <td><span class="part">Путеводитель</span></td>
+                <td><span class="part">Только сайт</span></td>
+                <td><span class="part">Только чат</span></td>
               </tr>
               <tr>
-                <td>Дороги РБ, «Погода в пути», живая карта</td>
+                <td>Живая карта, «Покатаю», события</td>
                 <td class="col-us"><span class="yes">✓</span></td>
-                <td><span class="part">Без специфики РБ</span></td>
+                <td><span class="yes">✓</span> <span class="part">(+ SOS)</span></td>
+                <td><span class="part">Ивенты</span></td>
                 <td><span class="no">—</span></td>
-                <td><span class="no">—</span></td>
+                <td><span class="part">В переписке</span></td>
               </tr>
               <tr>
-                <td>Мотобаза 269 компаний в BYN + запись</td>
+                <td>60 маршрутов РБ + «Погода в пути» + GPX</td>
                 <td class="col-us"><span class="yes">✓</span></td>
                 <td><span class="no">—</span></td>
-                <td><span class="part">Объявления</span></td>
-                <td><span class="part">РФ (в ₽)</span></td>
-              </tr>
-              <tr>
-                <td>Мотоклубы с колонной и QR-картами</td>
-                <td class="col-us"><span class="yes">✓</span></td>
-                <td><span class="no">—</span></td>
+                <td><span class="yes">✓</span> <span class="part">(локации)</span></td>
                 <td><span class="no">—</span></td>
                 <td><span class="no">—</span></td>
               </tr>
               <tr>
-                <td>Бесплатная CRM для 49 мотошкол + ПДД РБ</td>
+                <td>Мотобаза 269 компаний (мини-сайт + запись)</td>
                 <td class="col-us"><span class="yes">✓</span></td>
+                <td><span class="part">Точки на карте</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="part">Каталог СТО</span></td>
+                <td><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <td>Гараж (ОСГО/ТО), Бортжурнал и Экип</td>
+                <td class="col-us"><span class="yes">✓</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <td>CRM для 30+ клубов (роли, QR, колонна)</td>
+                <td class="col-us"><span class="yes">✓</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+                <td><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <td>Онлайн ПДД РБ + МотоВики + CRM школ</td>
+                <td class="col-us"><span class="yes">✓</span></td>
+                <td><span class="no">—</span></td>
                 <td><span class="no">—</span></td>
                 <td><span class="no">—</span></td>
                 <td><span class="no">—</span></td>
@@ -799,37 +803,51 @@
       </section>
 
       <!-- SLIDE 6: MONETIZATION -->
-      <section class="slide" data-title="Деньги">
+      <section class="slide" data-title="Монетизация">
         <div class="slide-inner">
           <div>
             <span class="eyebrow">Слайд 06 · Как зарабатываем (биллинг уже в коде)</span>
-            <h2 class="h2">4 источника выручки · Мес. 1–6 бесплатно → с Мес. 7 касса</h2>
+            <h2 class="h2">4 основных источника + резерв доп. инструментов</h2>
+            <p class="lead">Первые 6 месяцев работаем бесплатно ради набора аудитории и компаний — с 7-го месяца включаем монетизацию.</p>
           </div>
           <div class="grid-4">
             <div class="tile gold">
               <div class="big accent">~150 BYN</div>
               <h3>B2B Мотобаза / мес</h3>
-              <p>Главный мотор (~55% выручки). Пакеты 3/6/12 мес. со скидкой 25% закрывают зиму.</p>
+              <p>Главный мотор (~55% выручки). Пакеты 3/6/12 мес. со скидкой 25% сглаживают зиму.</p>
             </div>
             <div class="tile">
               <div class="big">~60 BYN</div>
               <h3>B2C Премиум / год</h3>
-              <p>Подписка + скидки у партнёров Мотобазы (окупается с первого ТО или покупки шлема).</p>
+              <p>Подписка райдера + скидки у партнёров Мотобазы (окупается с первого ТО или шлема).</p>
             </div>
             <div class="tile">
               <div class="big">Лиды</div>
               <h3>ПДД и Клубы</h3>
-              <p>Платное размещение 49 мотошкол в билетах ПДД, «Премиум клуба», спонсорские ивенты.</p>
+              <p>Размещение 49 мотошкол в билетах ПДД, тариф «Премиум клуба», спонсорство.</p>
             </div>
             <div class="tile">
               <div class="big">Партнёрки</div>
               <h3>ОСГО и Салоны</h3>
-              <p>Нативная страховка из напоминаний Гаража, переходы в салоны, бусты и РСЯ.</p>
+              <p>Оформление страховки из напоминаний Гаража, заявки в салоны и сервисы.</p>
             </div>
           </div>
-          <div class="photo-card" style="max-height: 230px;">
-            <img src="assets/motobaza-d.webp" alt="Мотобаза B2B" style="object-fit: cover; object-position: top; height: 230px;" />
-            <div class="photo-caption">Проверено бенчмарками DRIVE2, Яндекс Бизнес и Onlíner Услуги — тарифы уже заложены в биллинге MotoBT.</div>
+
+          <div class="tile" style="gap: 12px;">
+            <span class="eyebrow">Дополнительные инструменты заработка (подключаем по мере роста)</span>
+            <div class="chips">
+              <span class="chip gold">Бусты «Мотоцикла дня»</span>
+              <span class="chip gold">Приоритет на карте (выделенный пин)</span>
+              <span class="chip">Платные отклики СТО на заявки</span>
+              <span class="chip">Промо-посты компаний в ленте</span>
+              <span class="chip">Клубная карта скидок</span>
+              <span class="chip">ПДД-PRO с AI-разбором</span>
+              <span class="chip">Спонсорские ивенты и конкурсы</span>
+              <span class="chip">Бандлы с мотосалонами</span>
+              <span class="chip">Сезонные короткие пропуска</span>
+              <span class="chip">Платная CRM MotoFlowX</span>
+              <span class="chip">РСЯ на гостевом SEO-трафике</span>
+            </div>
           </div>
         </div>
       </section>
@@ -839,7 +857,7 @@
         <div class="slide-inner">
           <div>
             <span class="eyebrow">Слайд 07 · Интерактивная финмодель (3 года · только motobt.by)</span>
-            <h2 class="h2">Покрутите сценарии и срок окупаемости</h2>
+            <h2 class="h2">3 сценария окупаемости в реальном времени</h2>
           </div>
           <div class="calc-grid">
             <div class="controls">
@@ -861,11 +879,11 @@
                 <input id="slB2C" type="range" min="2" max="10" step="0.5" value="4.5" />
               </div>
               <div class="ctrl">
-                <div class="ctrl-top"><span>Доля инвестора после возврата тела</span><strong id="lblShare">25%</strong></div>
+                <div class="ctrl-top"><span>Доля инвестора после возврата тела</span><strong id="lblShare">30%</strong></div>
                 <div class="share-pills">
                   <button class="share-pill" data-share="20">20%</button>
-                  <button class="share-pill active" data-share="25">25%</button>
-                  <button class="share-pill" data-share="30">30%</button>
+                  <button class="share-pill" data-share="25">25%</button>
+                  <button class="share-pill active" data-share="30">30%</button>
                 </div>
               </div>
             </div>
@@ -877,8 +895,8 @@
                   <p>Полный возврат 100% тела (70/30)</p>
                 </div>
                 <div class="tile gold">
-                  <div class="big accent" id="outAnnualDiv">$14 940 / год</div>
-                  <p id="outRoi">Доход в Год 3–4 (~60% годовых)</p>
+                  <div class="big accent" id="outAnnualDiv">$17 930 / год</div>
+                  <p id="outRoi">Доход в Год 3–4 (~72% годовых)</p>
                 </div>
               </div>
 
@@ -895,7 +913,7 @@
                   <div class="y-meta"><span id="y2Opex">Расходы: $43 870</span><span id="y2Net" style="color:var(--green);font-weight:700;">+$24 530</span></div>
                 </div>
                 <div class="y-row">
-                  <div class="y-head"><span>Год 3 (Переворот долей · ПВТ 1%)</span><span id="y3Rev">$111 100</span></div>
+                  <div class="y-head"><span>Год 3 (Зеркало 30/70 · ПВТ 1%)</span><span id="y3Rev">$111 100</span></div>
                   <div class="bar-bg"><div class="bar-rev" id="b3Rev" style="width:100%"></div></div>
                   <div class="bar-bg" style="height:7px;"><div class="bar-prof" id="b3Prof" style="width:54%"></div></div>
                   <div class="y-meta"><span id="y3Opex">Расходы + ПВТ 1%: $51 330</span><span id="y3Net" style="color:var(--green);font-weight:700;">+$59 770</span></div>
@@ -906,83 +924,134 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: WATERFALL -->
-      <section class="slide" data-title="Условия">
+      <!-- SLIDE 8: WATERFALL (MIRROR 70/30 -> 30/70, OPEN TO DISCUSS) -->
+      <section class="slide" data-title="Условия 70/30">
         <div class="slide-inner">
           <div>
-            <span class="eyebrow">Слайд 08 · Распределение прибыли</span>
-            <h2 class="h2">Механика «Перевёртыш 70/30 → 75/25»</h2>
-            <p class="lead">Сначала ускоренно возвращаем инвестору 100% вложений (возвратом займа учредителя — без 13% налога на дивиденды), затем делим прибыль по долям навсегда.</p>
+            <span class="eyebrow">Слайд 08 · Предложение на обсуждение</span>
+            <h2 class="h2">Зеркальный «Перевёртыш»: 70/30 → 30/70</h2>
+            <p class="lead">Стартовый вариант, чтобы было от чего оттолкнуться (детали можем переиграть вместе). Сначала выходим в ноль, затем возвращаем все вложения из чистой прибыли, и потом доли зеркально меняются.</p>
           </div>
           <div class="grid-4">
             <div class="tile">
               <div class="big">01</div>
-              <h3>Месяцы 1–6</h3>
-              <p>Бесплатный разгон, SEO, MotoFlowX школам, 100+ компаний в Мотобазе.</p>
+              <h3>Разгон (Мес. 1–6)</h3>
+              <p>Бесплатный продукт, SEO, набор райдеров и 100+ компаний Мотобазы.</p>
             </div>
             <div class="tile">
               <div class="big">02</div>
-              <h3>Месяцы 7–12</h3>
-              <p>Подключение bePaid / ЕРИП, старт продаж и выход в операционный ноль.</p>
+              <h3>Выход в ноль (Мес. 7–12)</h3>
+              <p>Включаем оплаты, покрываем себестоимость — проект начинает кормить себя сам.</p>
             </div>
             <div class="tile gold">
               <div class="big accent">70 / 30</div>
-              <h3>До возврата тела</h3>
-              <p><strong>70% инвестору</strong> (без 13% налога!) · 30% владельцу до 100% окупаемости.</p>
+              <h3>Возврат инвестиций</h3>
+              <p>Из чистой прибыли <strong>70% забирает инвестор</strong> (возврат займа без 13% налога) и <strong>30% — основатель</strong> до возврата 100% вложений.</p>
               <div class="split-bar">
                 <div style="width:70%; background:var(--green);"></div>
                 <div style="width:30%; background:var(--accent);"></div>
               </div>
             </div>
             <div class="tile green">
-              <div class="big green">75 / 25</div>
-              <h3>После возврата</h3>
-              <p>Постоянная доля <strong>25–30% инвестору</strong> навсегда + опция новых вертикалей.</p>
+              <div class="big green">30 / 70</div>
+              <h3>Зеркало после возврата</h3>
+              <p>Как только вложения возвращены — распределение переворачивается: <strong>30% инвестору / 70% основателю</strong> навсегда.</p>
               <div class="split-bar">
-                <div style="width:25%; background:var(--green);"></div>
-                <div style="width:75%; background:var(--accent);"></div>
+                <div style="width:30%; background:var(--green);"></div>
+                <div style="width:70%; background:var(--accent);"></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 9: TRANCHES -->
-      <section class="slide" data-title="Транши">
+      <!-- SLIDE 9: TRANCHE 1 BREAKDOWN -->
+      <section class="slide" data-title="Транш 1">
         <div class="slide-inner">
           <div>
-            <span class="eyebrow">Слайд 09 · Защита инвестора</span>
-            <h2 class="h2">3 транша по понятным KPI · 100% Cash-In в ООО</h2>
-            <p class="lead">Деньги идут только на запуск и рост. Реальный риск на проверку гипотезы в первые 3 месяца — не <span data-money="25000">$25 000</span>, а <span data-money="8000">$8 000</span>.</p>
+            <span class="eyebrow">Слайд 09 · Куда идут деньги · Этап 1 из 3</span>
+            <h2 class="h2">Транш 1 (<span data-money="8000">$8 000</span>) — запуск и первые 3 месяца</h2>
+            <p class="lead">Мы не просим всю сумму в первый день. Первый транш закрывает старт и проверку спроса за 3 месяца — дальше переходим к Траншу 2 только по факту результата.</p>
           </div>
-          <div class="grid-3">
+          <div class="split">
             <div class="tile gold">
-              <span class="eyebrow">Транш 1 · Месяц 1</span>
-              <div class="big accent" data-money="8000">$8 000</div>
-              <h3>Запуск</h3>
-              <p>ООО, хостинг РБ (БелГИЭ), SMS (+375), сторы, операционист на аутсорс и MotoFlowX BY.</p>
+              <h3>Куда идёт каждый рубль (Месяцы 1–3)</h3>
+              <ul class="budget-list">
+                <li><span>Регистрация ООО, юрадрес (год), ЭЦП, БелГИЭ, сторы</span><strong data-money="900">~$900</strong></li>
+                <li><span>Хостинг РБ (Указ № 60) + API нейросетей ($200/мес × 3)</span><strong data-money="1050">~$1 050</strong></li>
+                <li><span>Бухгалтерия «нулёвка» + банк + директор ООО (3 мес.)</span><strong data-money="1250">~$1 250</strong></li>
+                <li><span>Операционист на аутсорсе (наполнение, SEO, обзвон, 3 мес.)</span><strong data-money="2000">~$2 000</strong></li>
+                <li><span>Стартовый маркетинг: Telegram, SEO-ссылки, наклейки, MotoFlowX BY</span><strong data-money="2800">~$2 800</strong></li>
+              </ul>
             </div>
-            <div class="tile gold">
-              <span class="eyebrow">Транш 2 · Месяц 4</span>
-              <div class="big accent" data-money="9000">$9 000</div>
-              <h3>KPI: 50+ компаний</h3>
-              <p>Индексация SEO, запуск клуба партнёра, 50+ забранных компаний, 1 000–2 000+ райдеров.</p>
-            </div>
-            <div class="tile gold">
-              <span class="eyebrow">Транш 3 · Месяц 7</span>
-              <div class="big accent" data-money="8000">$8 000</div>
-              <h3>KPI: 100+ компаний</h3>
-              <p>4 000–6 000+ райдеров, подключение ЕРИП/карт, первые оплаты. При быстрой кассе — меньше.</p>
+            <div class="funnel-steps">
+              <div class="f-step" style="border-color: var(--border-gold);">
+                <span class="f-num">✓</span>
+                <div>
+                  <b>Что получаем на руки через 3 месяца</b>
+                  <span>Работающее ООО в РБ, сайт на белорусском хостинге, приложения в Google Play и App Store, SMS-регистрация (+375).</span>
+                </div>
+              </div>
+              <div class="f-step">
+                <span class="f-num" style="background:var(--green);">50+</span>
+                <div>
+                  <b>Точка проверки (KPI для Транша 2)</b>
+                  <span>50+ реальных компаний забрали свои страницы в Мотобазе, запущен мотоклуб партнёра, 1 000–2 000+ райдеров.</span>
+                </div>
+              </div>
+              <div class="f-step">
+                <span class="f-num" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border);">!</span>
+                <div>
+                  <b>Почему именно так</b>
+                  <span>Если через 3 месяца мы не видим живого отклика — инвестор не переводит Транш 2 и 3. Риск на старте ограничен ровно Траншем 1.</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 10: 4 VERTICALS & PVT -->
+      <!-- SLIDE 10: TRANCHES 2 & 3 BREAKDOWN -->
+      <section class="slide" data-title="Транши 2 и 3">
+        <div class="slide-inner">
+          <div>
+            <span class="eyebrow">Слайд 10 · Куда идут деньги · Этапы 2 и 3</span>
+            <h2 class="h2">Транш 2 (<span data-money="9000">$9 000</span>) и Транш 3 (<span data-money="8000">$8 000</span>)</h2>
+            <p class="lead">Суммарно за год — до <span data-money="25000">$25 000</span> (100% на счёт ООО). Транш 3 нужен как страховка до выхода в ноль — при быстрой выручке его может понадобиться меньше.</p>
+          </div>
+          <div class="grid-2">
+            <div class="tile gold">
+              <span class="eyebrow">Транш 2 · Месяцы 4–6 (Пик сезона)</span>
+              <div class="big accent" data-money="9000">$9 000</div>
+              <ul class="budget-list">
+                <li><span>Активный маркетинг: мотоблогеры РБ, TG-посевы, Открытие сезона</span><strong data-money="4200">~$4 200</strong></li>
+                <li><span>Операционист (подключение до 100+ компаний и мотошкол, 3 мес.)</span><strong data-money="2100">~$2 100</strong></li>
+                <li><span>Хостинг РБ, API нейросетей, ООО, директор и бухг. (3 мес.)</span><strong data-money="2200">~$2 200</strong></li>
+                <li><span>Офлайн: наклейки motobt.by, QR-стойки для СТО и школ</span><strong data-money="500">~$500</strong></li>
+              </ul>
+              <p style="margin-top:6px;"><strong>Итог к 6-му месяцу:</strong> 100+ компаний в Мотобазе, 4 000–6 000+ райдеров, готовая база для запуска оплат.</p>
+            </div>
+
+            <div class="tile green">
+              <span class="eyebrow" style="color:var(--green);">Транш 3 · Месяцы 7–12 (Монетизация и выход в ноль)</span>
+              <div class="big green" data-money="8000">$8 000</div>
+              <ul class="budget-list">
+                <li><span>Подключение bePaid / ЕРИП + полноценная бухгалтерия (6 мес.)</span><strong data-money="1200">~$1 200</strong></li>
+                <li><span>Команда продаж / операционка (перевод компаний на платный тариф)</span><strong data-money="3000">~$3 000</strong></li>
+                <li><span>Поддержание серверов, API, ООО и маркетинга (покрытие разрыва)</span><strong data-money="2800">~$2 800</strong></li>
+                <li><span>Докрутка функций по отзывам первых тысяч райдеров</span><strong data-money="1000">~$1 000</strong></li>
+              </ul>
+              <p style="margin-top:6px;"><strong>Итог к 12-му месяцу:</strong> 50–70+ платящих компаний, до 10 000 райдеров, <strong>выход на самоокупаемость</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: 4 VERTICALS & PVT -->
       <section class="slide" data-title="Масштаб">
         <div class="slide-inner">
           <div>
-            <span class="eyebrow">Слайд 10 · Горизонт 2–3 года · ПВТ (1%)</span>
+            <span class="eyebrow">Слайд 11 · Горизонт 2–3 года · ПВТ (1%)</span>
             <h2 class="h2">Не одно приложение — платформа из 4 вертикалей</h2>
           </div>
           <div class="v-cards">
@@ -1028,7 +1097,40 @@
               <b style="color:var(--blue); font-size:15px;">ООО УСН 6% → Резидент ПВТ РБ (до 2049 г.):</b>
               <span style="font-size:14px; color:var(--muted);"> 1% от выручки · 0% налог на прибыль · 0% НДС · английское право</span>
             </div>
-            <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary" style="min-height:42px; padding:0 20px;">Открыть motobt.by ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: FINAL CLOSER -->
+      <section class="slide slide-hero" data-title="Финал">
+        <div class="hero-box">
+          <img class="hero-bg" src="assets/hero.webp" alt="MotoBT Беларусь" style="object-position: 72% center; filter: brightness(0.75);" />
+          <div class="hero-scrim"></div>
+          <div class="hero-inner">
+            <span class="eyebrow">Слайд 12 · Следующий шаг</span>
+            <h2 class="h1">Сделаем <span>главную мото-платформу</span><br/>Беларуси вместе</h2>
+            <p class="lead">Готовый продукт ($120–150k+), собственная CRM для мотошкол и план выхода на самоокупаемость уже на столе. Осталось согласовать детали и запускаться.</p>
+
+            <div class="grid-3" style="max-width:860px;">
+              <div class="hk">
+                <b>01</b>
+                <span>Кликаем живые <strong>motobt.by</strong> и <strong>motoflowx.ru</strong></span>
+              </div>
+              <div class="hk gold">
+                <b>02</b>
+                <span>Фиксируем доли, 70/30 и график 3 траншей</span>
+              </div>
+              <div class="hk">
+                <b>03</b>
+                <span>Открываем ООО в РБ и стартуем Транш 1</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;">
+              <a href="https://motobt.by" target="_blank" rel="noopener" class="btn btn-primary">Открыть motobt.by ↗</a>
+              <a href="https://motoflowx.ru" target="_blank" rel="noopener" class="btn btn-ghost">Открыть motoflowx.ru ↗</a>
+              <button class="btn btn-ghost" onclick="goSlide(0)">↺ В начало</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1053,7 +1155,6 @@
       const btnNext = document.getElementById('btnNext');
       let idx = 0;
 
-      // Build dots
       slides.forEach((s, i) => {
         const b = document.createElement('button');
         b.className = 'dot-btn' + (i === 0 ? ' active' : '');
@@ -1088,7 +1189,6 @@
         if (e.key === 'ArrowLeft') goSlide(idx - 1);
       });
 
-      // Touch swipe
       let tx = 0;
       const stage = document.getElementById('stage');
       stage.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, { passive: true });
@@ -1097,7 +1197,7 @@
         if (Math.abs(dx) > 60) goSlide(dx < 0 ? idx + 1 : idx - 1);
       }, { passive: true });
 
-      // Slide 3 interactive product viewer
+      // Slide 3 viewer
       const vImg = document.getElementById('vImg');
       const vCap = document.getElementById('vCap');
       document.querySelectorAll('.v-tab').forEach(t => {
@@ -1113,7 +1213,7 @@
       const RATES = { USD: 1, BYN: 3.3, RUB: 95 };
       const SYMS = { USD: '$', BYN: ' BYN', RUB: ' ₽' };
       let currentCurr = 'USD';
-      let currentShare = 25;
+      let currentShare = 30;
       const PRESETS = {
         pessimistic: { invest: 25000, b2b: 15, b2c: 2.0, mult: 0.62, opex: [22000, 29000, 35000] },
         base:        { invest: 25000, b2b: 25, b2c: 4.5, mult: 1.00, opex: [27300, 38400, 48000] },
@@ -1132,7 +1232,8 @@
 
       function updateMoney() {
         document.querySelectorAll('[data-money]').forEach(el => {
-          el.textContent = fmt(Number(el.getAttribute('data-money')));
+          const prefix = el.textContent.trim().startsWith('~') ? '~' : '';
+          el.textContent = prefix + fmt(Number(el.getAttribute('data-money')));
         });
       }
 
