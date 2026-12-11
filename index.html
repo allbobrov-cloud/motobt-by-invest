@@ -349,6 +349,30 @@
       max-width: 215px;
       z-index: 3;
     }
+    .combo .phone-float.left {
+      right: auto;
+      left: -12px;
+    }
+
+    /* MORE FEATURES BAND */
+    .more-band {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(242, 174, 6, 0.07));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: grid;
+      gap: 14px;
+    }
+    .more-band h3 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .more-band p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
 
     /* SCALE / BUSINESS ROW */
     .biz-grid {
@@ -435,6 +459,7 @@
       .showcase.reverse .sc-visual { order: 2; }
       .biz-grid { grid-template-columns: 1fr; }
       .combo .phone-float { right: 8px; width: 38%; }
+      .combo .phone-float.left { right: auto; left: 8px; }
     }
     @media (max-width: 560px) {
       .hero { min-height: 76vh; }
@@ -686,7 +711,7 @@
             </div>
             <img src="assets/wiki-d.webp" alt="МотоВики — энциклопедия мотоциклов" loading="lazy" />
           </div>
-          <div class="phone-frame phone-float" data-zoom="assets/model-m.webp">
+          <div class="phone-frame phone-float left" data-zoom="assets/model-m.webp">
             <img src="assets/model-m.webp" alt="Страница модели с опытом владельцев" loading="lazy" />
           </div>
         </div>
@@ -749,6 +774,24 @@
             <img src="assets/pdd-m.webp" alt="Вопрос ПДД на телефоне" loading="lazy" />
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- MORE FEATURES -->
+    <section class="more-band">
+      <span class="sc-num">И это далеко не всё</span>
+      <h3>Внутри приложения ещё десятки готовых функций</h3>
+      <p>Выше показана только часть возможностей. Внутри уже работают мессенджер, AI-помощник, 24-часовые истории, достижения и челленджи, календарь сезона, видео, поиск попутчиков, визитка райдера с QR, «Мотоцикл дня» и многое другое — проще зайти и увидеть вживую.</p>
+      <div class="chips">
+        <span class="chip">Мессенджер</span>
+        <span class="chip">AI-помощник</span>
+        <span class="chip">Истории 24 ч</span>
+        <span class="chip">Ачивки и челленджи</span>
+        <span class="chip">Поиск попутчиков</span>
+        <span class="chip">Видео-раздел</span>
+        <span class="chip">Календарь сезона</span>
+        <span class="chip">Визитка с QR</span>
+        <span class="chip">Мотоцикл дня</span>
       </div>
     </section>
 
