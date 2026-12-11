@@ -495,12 +495,42 @@
   <!-- VISUAL SHOWCASES -->
   <main class="main">
 
-    <!-- 1. ROUTES & WEATHER -->
+    <!-- 1. LIVE MAP -->
     <section class="showcase">
       <div class="sc-copy">
-        <span class="sc-num">01 · Маршруты и погода</span>
-        <h2>Дороги Беларуси и прогноз по километрам пути</h2>
-        <p>Показывает дождь, ветер и температуру на каждом участке маршрута, отмечает заказники и погранзоны, открывается в навигаторе в один клик.</p>
+        <span class="sc-num">01 · Живая карта онлайн</span>
+        <h2>Видно райдеров, встречи, клубы и точки рядом</h2>
+        <p>Онлайн-карта поддерживает отображение райдеров в реальном времени — можно открывать себя только друзьям, клубу или всем. Здесь же встречи, места сбора, мотоклубы и маршруты по всей Беларуси, а координаты у дома автоматически скрыты.</p>
+        <div class="chips">
+          <span class="chip">Онлайн на карте</span>
+          <span class="chip">Друзьям или всем</span>
+          <span class="chip">Клубы и точки сбора</span>
+          <span class="chip">Скрытие зоны дома</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/today-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/today-d.webp" alt="Мотомир — главный экран и онлайн-карта" loading="lazy" />
+          </div>
+          <div class="phone-frame phone-float" data-zoom="assets/map.webp">
+            <img src="assets/map.webp" alt="Живая карта райдеров" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ROUTES & WEATHER -->
+    <section class="showcase reverse">
+      <div class="sc-copy">
+        <span class="sc-num">02 · Маршруты и погода</span>
+        <h2>60 дорог Беларуси и прогноз по километрам пути</h2>
+        <p>Показывает дождь, ветер и температуру на каждом участке маршрута с учётом времени в дороге, отмечает заказники и погранзоны, открывается в навигаторе или выгружается в GPX в один клик.</p>
         <div class="chips">
           <span class="chip">60 дорог РБ</span>
           <span class="chip">Погода в пути</span>
@@ -525,12 +555,12 @@
       </div>
     </section>
 
-    <!-- 2. CLUBS -->
-    <section class="showcase reverse">
+    <!-- 3. CLUBS -->
+    <section class="showcase">
       <div class="sc-copy">
-        <span class="sc-num">02 · Мотоклубы</span>
+        <span class="sc-num">03 · Мотоклубы</span>
         <h2>Свой сайт клуба и выезды колонной</h2>
-        <p>Состав, 20 ролей, QR-карты участников, запись на выезд с ведущим и замыкающим, «Группа на карте» — вместо хаоса в чатах.</p>
+        <p>Состав, 20 ролей, QR-карты участников, запись на выезд с ведущим и замыкающим, «Группа на карте» и обсуждения — вместо хаоса в мессенджерах.</p>
         <div class="chips">
           <span class="chip">30 клубов РБ в базе</span>
           <span class="chip">QR-карты</span>
@@ -554,12 +584,68 @@
       </div>
     </section>
 
-    <!-- 3. MOTOBAZA -->
+    <!-- 4. JOURNAL -->
+    <section class="showcase reverse">
+      <div class="sc-copy">
+        <span class="sc-num">04 · Бортжурнал и истории</span>
+        <h2>Вся история мотоцикла сохраняется на годы</h2>
+        <p>Фиксируешь каждое ТО, ремонт, тюнинг и дальнюю поездку с фото, пробегом и суммой в BYN — всё остаётся в хронологии, всегда легко найти, что делал и сколько стоило. Можно вести закрыто для себя или публиковать статьи и истории в общую ленту.</p>
+        <div class="chips">
+          <span class="chip">Хроника ТО и ремонтов</span>
+          <span class="chip">Статьи и отчёты</span>
+          <span class="chip">Учёт в BYN</span>
+          <span class="chip">Личный или открытый</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/journal-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/journal-d.webp" alt="Бортжурнал мотоцикла" loading="lazy" />
+          </div>
+          <div class="phone-frame phone-float" data-zoom="assets/compose-m.webp">
+            <img src="assets/compose-m.webp" alt="Добавление записи в журнал" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GARAGE & GEAR -->
     <section class="showcase">
       <div class="sc-copy">
-        <span class="sc-num">03 · Мотобаза · B2B</span>
+        <span class="sc-num">05 · Гараж и экипировка</span>
+        <h2>Цифровой паспорт байка и напоминания</h2>
+        <p>Несколько мотоциклов с номерами BY, автоматические напоминания об ОСГО, Белтехосмотре и цепи по пробегу, передача истории покупателю при продаже и «Шкаф райдера» с размерами и классом защиты.</p>
+        <div class="chips">
+          <span class="chip">Номера BY</span>
+          <span class="chip">ОСГО и Белтехосмотр</span>
+          <span class="chip">Шкаф экипировки</span>
+          <span class="chip">История для продажи</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="phone-pair">
+          <div class="phone-frame" data-zoom="assets/garage-m.webp">
+            <img src="assets/garage-m.webp" alt="Гараж с номерами BY" loading="lazy" />
+          </div>
+          <div class="phone-frame offset" data-zoom="assets/gear-m.webp">
+            <img src="assets/gear-m.webp" alt="Шкаф экипировки райдера" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MOTOBAZA -->
+    <section class="showcase reverse">
+      <div class="sc-copy">
+        <span class="sc-num">06 · Мотобаза · B2B</span>
         <h2>269 белорусских компаний уже на карте</h2>
-        <p>СТО, магазины запчастей и экипировки, мотосалоны и 49 мотошкол по Минску и всем 6 областям. У каждой компании — свой мини-сайт, прайс в BYN, онлайн-запись и чат.</p>
+        <p>СТО, магазины запчастей и экипировки, мотосалоны, прокат, эвакуаторы и 49 мотошкол по Минску и всем 6 областям. У каждой компании уже готов свой мини-сайт, прайс в BYN, онлайн-запись и чат с клиентами.</p>
         <div class="chips">
           <span class="chip">15 рубрик</span>
           <span class="chip">Минск + 6 областей</span>
@@ -578,35 +664,98 @@
       </div>
     </section>
 
-    <!-- 4. GARAGE & GEAR -->
-    <section class="showcase reverse">
+    <!-- 7. MOTOWIKI -->
+    <section class="showcase">
       <div class="sc-copy">
-        <span class="sc-num">04 · Гараж и экипировка</span>
-        <h2>Цифровой паспорт байка и напоминания</h2>
-        <p>Номера BY, сроки ОСГО и Белтехосмотра, расходы на ТО в BYN, передача истории покупателю при продаже и «Шкаф райдера».</p>
+        <span class="sc-num">07 · МотоВики</span>
+        <h2>4 698 страниц моделей — живая наполняемая база</h2>
+        <p>Огромная энциклопедия марок, моделей, поколений, характеристик и терминов. Самое важное — база постоянно наполняется и обновляется, а на странице каждой модели подтягивается реальный опыт владельцев и расходы на обслуживание.</p>
         <div class="chips">
-          <span class="chip">ОСГО и ТО</span>
-          <span class="chip">История для продажи</span>
-          <span class="chip">40 билетов ПДД РБ</span>
+          <span class="chip">4 698 страниц</span>
+          <span class="chip">Постоянно наполняется</span>
+          <span class="chip">Опыт владельцев</span>
         </div>
       </div>
       <div class="sc-visual">
         <div class="glow"></div>
-        <div class="phone-pair">
-          <div class="phone-frame" data-zoom="assets/garage-m.webp">
-            <img src="assets/garage-m.webp" alt="Гараж с номерами BY" loading="lazy" />
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/wiki-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/wiki-d.webp" alt="МотоВики — энциклопедия мотоциклов" loading="lazy" />
           </div>
-          <div class="phone-frame offset" data-zoom="assets/gear-m.webp">
-            <img src="assets/gear-m.webp" alt="Шкаф экипировки райдера" loading="lazy" />
+          <div class="phone-frame phone-float" data-zoom="assets/model-m.webp">
+            <img src="assets/model-m.webp" alt="Страница модели с опытом владельцев" loading="lazy" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. WHY BUSINESS -->
+    <!-- 8. RIDER GUIDE -->
+    <section class="showcase reverse">
+      <div class="sc-copy">
+        <span class="sc-num">08 · Гид райдера</span>
+        <h2>353 статьи для новичков и опытных под законы РБ</h2>
+        <p>Разборы не только для тех, кто впервые садится за руль (категория А, выбор первого байка, подборщик 50 моделей в BYN), но и для опытных райдеров: растаможка, Синяя карта, ОСГО, Белтехосмотр, оформление ДТП, ТО и городская езда.</p>
+        <div class="chips">
+          <span class="chip">353 статьи под РБ</span>
+          <span class="chip">Новичкам и опытным</span>
+          <span class="chip">Подборщик первого байка</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/guide-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/guide-d.webp" alt="Гид райдера Беларуси" loading="lazy" />
+          </div>
+          <div class="phone-frame phone-float" data-zoom="assets/guide-m.webp">
+            <img src="assets/guide-m.webp" alt="Статья Гида на телефоне" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ONLINE PDD & TESTS -->
+    <section class="showcase">
+      <div class="sc-copy">
+        <span class="sc-num">09 · Онлайн ПДД и тесты РБ</span>
+        <h2>Готовый тренажёр экзамена ГАИ и штрафы КоАП</h2>
+        <p>Полноценный онлайн-раздел ПДД Беларуси уже реализован: 40 билетов (400 вопросов) в формате экзамена ГАИ РБ, 268 схем, все 55 SVG дорожной разметки, знаки и актуальный справочник штрафов КоАП в базовых величинах.</p>
+        <div class="chips">
+          <span class="chip">40 билетов / 400 вопросов</span>
+          <span class="chip">Указ № 551 / № 295</span>
+          <span class="chip">Штрафы КоАП в БВ</span>
+          <span class="chip">Работает онлайн</span>
+        </div>
+      </div>
+      <div class="sc-visual">
+        <div class="glow"></div>
+        <div class="combo">
+          <div class="browser-frame" data-zoom="assets/pdd-d.webp">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="browser-url">motobt.by</span>
+            </div>
+            <img src="assets/pdd-d.webp" alt="Онлайн ПДД Беларуси" loading="lazy" />
+          </div>
+          <div class="phone-frame phone-float" data-zoom="assets/pdd-m.webp">
+            <img src="assets/pdd-m.webp" alt="Вопрос ПДД на телефоне" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. WHY BUSINESS -->
     <section style="display:grid; gap:24px;">
       <div style="display:grid; gap:8px;">
-        <span class="sc-num">05 · Масштаб и преимущества</span>
+        <span class="sc-num">10 · Масштаб и преимущества</span>
         <h2 style="font-size:clamp(26px, 3.2vw, 36px); font-weight:900; letter-spacing:-0.025em;">На чём строится рост</h2>
       </div>
       <div class="biz-grid">
